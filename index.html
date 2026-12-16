@@ -3,38 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OB EDITORR - Portfolio</title>
+  <title>OB EDITORR — Video Editor & Motion Designer</title>
+  <meta name="description" content="Cinematic video editing and motion design for brands, creators, and teams worldwide. Explore selected work by OB EDITORR.">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="icon" type="image/png" href="Logo.png">
   <link rel="apple-touch-icon" href="Logo.png">
   
-  <!-- Google Fonts: Bodoni Moda & Manrope -->
+  <!-- Display, interface, mono, and Arabic fallback families; swap keeps text visible while fonts load. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@200..800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400&family=Tajawal:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <style>
     /* =========================================
         0. CSS Variables & Premium Mixed Palette
         ========================================= */
     :root {
-      --font-heading: 'Bodoni Moda', serif;
-      --font-body: 'Manrope', sans-serif;
-      --font-nav-btn: 'Manrope', sans-serif; 
+      --font-display: 'Instrument Sans', 'Tajawal', sans-serif;
+      --font-ui: 'Manrope', 'Tajawal', sans-serif;
+      --font-accent: 'Space Mono', 'Tajawal', monospace;
+      --font-heading: var(--font-display);
+      --font-body: var(--font-ui);
+      --font-nav-btn: var(--font-ui);
+      --color-off-white: #FAF9F6;
+      --color-ivory: #F2EFF4;
+      --color-pale-lavender: #E9E1F0;
+      --color-light-lilac: #D6C5E5;
+      --color-muted-lavender: #B49BCB;
+      --color-soft-violet: #8B6BAA;
+      --color-rich-purple: #56356F;
+      --color-dark-purple: #321D45;
+      --color-deep-purple: #1B1028;
+      --color-ink: #211B25;
+      --color-ink-muted: #756B7D;
       
-      --obsidian: #0A0A0F;
-      --charcoal: #13131D;
-      --dark-purple: #210B2C;
-      --wisteria: #BC96E6;
-      --sunglow: #FFD166;
+      --obsidian: var(--color-deep-purple);
+      --charcoal: var(--color-muted-lavender);
+      --dark-purple: var(--color-dark-purple);
+      --wisteria: var(--color-soft-violet);
+      --sunglow: var(--color-rich-purple);
       
-      --wisteria-rgb: 188, 150, 230;
-      --sunglow-rgb: 255, 209, 102;
+      --wisteria-rgb: 139, 107, 170;
+      --sunglow-rgb: 86, 53, 111;
     }
 
     html[lang="ar"] {
-      --font-heading: 'Tajawal', sans-serif;
-      --font-body: 'Tajawal', sans-serif;
-      --font-nav-btn: 'Tajawal', sans-serif;
+      --font-display: 'Tajawal', sans-serif;
+      --font-ui: 'Tajawal', sans-serif;
+      --font-heading: var(--font-display);
+      --font-body: var(--font-ui);
+      --font-nav-btn: var(--font-ui);
     }
 
     * {
@@ -53,7 +71,16 @@
     }
 
     body {
-      overflow-y: auto;
+      overflow-x: clip;
+    }
+
+    #home { position: relative; }
+
+    #home, #services, #work, #contact { scroll-snap-align: start; }
+    .footer-wrapper { scroll-snap-align: end; }
+
+    @media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+      html { scroll-snap-type: y proximity; }
     }
 
     .snap-section {
@@ -102,7 +129,6 @@
         width: 100%;
       }
 
-      /* Sections participating in Cinematic Layering */
       .cinematic-section {
         position: sticky;
         top: 0;
@@ -114,14 +140,12 @@
         box-shadow: 0 -25px 50px rgba(0, 0, 0, 0.7);
       }
 
-      /* Explicitly set stacking hierarchy for cinematic scenes */
       #home { z-index: 10; }
       #services { z-index: 20; }
       #work { z-index: 30; }
       #contact { z-index: 40; }
       .footer-wrapper { z-index: 50; }
 
-      /* EXCEPTION: WORK SECTION IS UNPINNED & NATURAL */
       #work.snap-section.auto-height {
         position: relative !important;
         top: auto !important;
@@ -357,18 +381,11 @@
       display: block;
     }
 
-    @keyframes textShimmerGlow {
-      0% { filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.2)); opacity: 0.95; }
-      50% { filter: drop-shadow(0 0 30px rgba(255, 209, 102, 0.65)); opacity: 1; }
-      100% { filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.2)); opacity: 0.95; }
-    }
-
     .hero-title-purple {
-      font-style: italic;
+      font-style: normal;
       font-weight: 400;
       color: var(--sunglow);
       display: block;
-      animation: textShimmerGlow 4s ease-in-out infinite;
     }
 
     .hero-description {
@@ -612,7 +629,7 @@
     }
 
     /* =========================================
-        4. Work / Portfolio Section (Laptop/Desktop Cinematic Editorial Grid)
+        4. Work / Portfolio Section
         ========================================= */
     .work-wrapper {
       padding: clamp(5rem, 10vh, 7rem) clamp(1.5rem, 5vw, 5rem);
@@ -626,7 +643,6 @@
       width: 100%;
     }
 
-    /* Desktop Editorial Header */
     .work-editorial-header {
       display: flex;
       justify-content: space-between;
@@ -646,7 +662,7 @@
     .work-header-left h2 span {
       color: var(--sunglow);
       font-weight: 800;
-      font-style: italic;
+      font-style: normal;
     }
 
     .work-header-right {
@@ -681,7 +697,6 @@
       display: none;
     }
 
-    /* LAPTOP / DESKTOP CINEMATIC GRID (min-width: 1024px) */
     @media (min-width: 1024px) {
       .work-grid {
         display: grid;
@@ -787,26 +802,6 @@
       opacity: 0.85;
     }
 
-    .play-icon {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%) scale(0.7);
-      width: 65px; height: 65px;
-      background: rgba(var(--sunglow-rgb), 0.95);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 4;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    }
-
-    .work-card:hover .play-icon { 
-      opacity: 1; 
-      transform: translate(-50%, -50%) scale(1); 
-    }
-    .play-icon svg { width: 22px; height: 22px; fill: var(--obsidian); margin-left: 3px; }
-
     .work-hover-cta {
       position: absolute;
       bottom: 1.5rem;
@@ -848,6 +843,18 @@
       color: var(--wisteria);
       text-transform: uppercase;
       margin-bottom: 0.1rem;
+    }
+
+    .services-title-col h2 span,
+    .work-header-left h2 span {
+      color: #56356f !important;
+      background: none !important;
+      -webkit-text-fill-color: #56356f !important;
+    }
+    .footer-headline span {
+      color: #d6c5e5 !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
     }
 
     .work-info h3 { 
@@ -1047,7 +1054,7 @@
     .footer-headline {
       font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #ffffff; max-width: 700px;
     }
-    .footer-headline span { color: var(--sunglow); font-style: italic; font-weight: 400; }
+    .footer-headline span { color: var(--sunglow); font-style: normal; font-weight: 400; }
     .footer-cta-box { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
     .footer-email-link {
       font-family: var(--font-heading); font-size: clamp(1.1rem, 2vw, 1.8rem); color: var(--sunglow); text-decoration: none; font-weight: 600;
@@ -1113,7 +1120,6 @@
 
       .hero-container { padding: 7rem 1.5rem 3.5rem 1.5rem; }
       
-      /* Mobile Services Carousel */
       .services-wrapper { padding: 3.5rem 0; }
       .services-header { padding: 0 1.5rem; margin-bottom: 1.5rem; }
       .services-title-col h2 { font-size: 2.1rem; }
@@ -1148,9 +1154,6 @@
         color: #ffffff; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;
       }
 
-      /* ========================================================
-         MOBILE CINEMATIC WORK REEL CAROUSEL (< 768px)
-         ======================================================== */
       .work-wrapper { padding: 3rem 0 !important; }
       .work-editorial-header { display: none !important; }
       .work-header { display: flex !important; flex-direction: column; align-items: flex-start; padding: 0 1.5rem; margin-bottom: 1.8rem; }
@@ -1360,1064 +1363,2293 @@
     .form-error-msg.show { display: block; }
     .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
 
-    /* Respect reduced-motion preferences */
-    @media (prefers-reduced-motion: reduce) {
-      .work-card, .work-card.active-carousel-card {
-        transform: none !important;
-        opacity: 1 !important;
-        transition: none !important;
-      }
-      .cinematic-section {
-        position: relative !important;
-        top: auto !important;
-        height: auto !important;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-      }
-    }
-
     @media (max-width: 480px) {
+      .header-actions { gap: 0.45rem; }
+      .red-btn { white-space: nowrap; padding: 0.65rem 1rem; font-size: 0.78rem; }
+      .lang-btn, .mobile-menu-toggle { padding-left: 0.8rem; padding-right: 0.8rem; font-size: 0.78rem; }
       .logo-img { height: 25px !important; }
       .hero-title { font-size: 2.2rem; }
       .contact-heading { font-size: 2rem; }
       .form-input { padding: 0.85rem 1rem; }
       .work-thumbnail { height: 180px !important; min-height: 180px !important; }
     }
+
+    /* =====================================================================
+       CONTINUOUS CINEMATIC FILMSTRIP HERO GALLERY (SEAMLESS INFINITE MARQUEE)
+       ===================================================================== */
+    .hero-container {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #111;
+      background: transparent;
+      padding: clamp(6.8rem, 10vh, 8.6rem) 0 1rem;
+      justify-content: flex-start;
+      isolation: isolate;
+      overflow-x: clip;
+    }
+    .hero-bg-video, .hero-overlay, .hero-glow-orb { display: none; }
+    .hero-container .top-header { color: #111; }
+    .hero-container .logo-img { filter: none; }
+
+    .hero-body {
+      width: min(100%, 1050px);
+      max-width: 1050px;
+      margin: 0 auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 5;
+      animation: heroTextReveal .9s cubic-bezier(.2,.75,.25,1) both;
+    }
+    @keyframes heroTextReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .3rem;
+      margin: 0 auto .8rem;
+      color: #705b7d;
+      font-size: clamp(.58rem, .78vw, .68rem);
+      font-weight: 700;
+      letter-spacing: .19em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow span { color: #a789bd; padding: 0 .35rem; }
+    .hero-title {
+      width: min(100%, 1050px);
+      max-width: 1050px;
+      margin: 0 auto .85rem;
+      line-height: .94;
+      letter-spacing: -.055em;
+    }
+    .hero-description {
+      max-width: 50ch;
+      margin: 0 auto .4rem;
+      color: #554d5c;
+      line-height: 1.58;
+    }
+    .hero-signature {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      margin: .55rem auto .1rem;
+      color: #756b7d;
+      font-size: .57rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      line-height: 1.4;
+    }
+    .hero-signature i {
+      width: 3px;
+      height: 3px;
+      flex: 0 0 3px;
+      border-radius: 50%;
+      background: #a789bd;
+    }
+
+    /* Full-bleed filmstrip viewport with subtle horizontal edge vignette */
+    .hero-gallery-frame {
+      --marquee-gap: clamp(10px, 1.2vw, 18px);
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 100vw;
+      height: clamp(235px, 38vh, 360px);
+      min-height: 225px;
+      max-height: 375px;
+      margin: clamp(.75rem, 2vh, 1.4rem) 0 0;
+      flex: 0 0 auto;
+      overflow: hidden;
+      isolation: isolate;
+      animation: galleryFilmstripIn 1s cubic-bezier(.22,.75,.22,1) .15s both;
+    }
+    @keyframes galleryFilmstripIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth editorial edge fade */
+    .hero-gallery-frame::before,
+    .hero-gallery-frame::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(24px, 5vw, 84px);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .hero-gallery-frame::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(var(--scroll-bg-rgb, 250, 249, 246), 0.96) 0%, rgba(var(--scroll-bg-rgb, 250, 249, 246), 0) 100%);
+    }
+    .hero-gallery-frame::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(var(--scroll-bg-rgb, 250, 249, 246), 0.96) 0%, rgba(var(--scroll-bg-rgb, 250, 249, 246), 0) 100%);
+    }
+
+    /* Continuously scrolling marquee wrapper */
+    .hero-gallery {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      width: max-content;
+      height: 100%;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      animation: heroFilmstripMarquee 42s linear infinite;
+    }
+    [dir="rtl"] .hero-gallery {
+      animation-name: heroFilmstripMarqueeRTL;
+    }
+
+    @keyframes heroFilmstripMarquee {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes heroFilmstripMarqueeRTL {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(50%, 0, 0); }
+    }
+
+    /* Pause smoothly only when hovered or keyboard-focused inside gallery */
+    .hero-gallery-frame:hover .hero-gallery,
+    .hero-gallery-frame:focus-within .hero-gallery {
+      animation-play-state: paused;
+    }
+
+    /* Identical duplicated tracks for seamless 50% loop */
+    .hero-gallery-track {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      height: 100%;
+      gap: var(--marquee-gap);
+      padding-right: var(--marquee-gap);
+      flex-shrink: 0;
+    }
+    [dir="rtl"] .hero-gallery-track {
+      padding-right: 0;
+      padding-left: var(--marquee-gap);
+    }
+
+    /* Individual filmstrip frames with subtle height & width depth variations */
+    .hero-gallery-card {
+      position: relative;
+      display: block;
+      flex: 0 0 auto;
+      width: var(--card-w, clamp(230px, 21vw, 330px));
+      height: var(--card-h, 88%);
+      align-self: var(--card-align, center);
+      border-radius: 14px;
+      overflow: hidden;
+      isolation: isolate;
+      color: #fff;
+      text-decoration: none;
+      background: #17121e;
+      border: 1px solid rgba(50, 29, 69, 0.14);
+      box-shadow: 0 14px 32px rgba(27, 16, 40, 0.14);
+      transition: transform 0.55s cubic-bezier(.2,.8,.2,1), box-shadow 0.55s cubic-bezier(.2,.8,.2,1), border-color 0.4s ease;
+    }
+
+    /* Staggered cinematic proportions across the 7 projects */
+    .gallery-card-1 { --card-w: clamp(245px, 22vw, 345px); --card-h: 84%; --card-align: flex-end; }
+    .gallery-card-2 { --card-w: clamp(210px, 18vw, 285px); --card-h: 96%; --card-align: center; }
+    .gallery-card-3 { --card-w: clamp(275px, 25vw, 395px); --card-h: 80%; --card-align: flex-start; }
+    .gallery-card-4 { --card-w: clamp(230px, 20vw, 320px); --card-h: 94%; --card-align: center; }
+    .gallery-card-5 { --card-w: clamp(260px, 23vw, 365px); --card-h: 82%; --card-align: flex-end; }
+    .gallery-card-6 { --card-w: clamp(205px, 17.5vw, 275px); --card-h: 95%; --card-align: flex-start; }
+    .gallery-card-7 { --card-w: clamp(255px, 22.5vw, 355px); --card-h: 86%; --card-align: center; }
+
+    .hero-gallery-card::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 32% 0 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 10, 24, 0.84) 100%);
+      opacity: 0.45;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .hero-gallery-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      filter: saturate(0.88) contrast(1.04) brightness(0.92);
+      transform: scale(1.01);
+      transition: transform 0.65s cubic-bezier(.2,.8,.2,1), filter 0.5s ease;
+      will-change: transform;
+    }
+
+    .gallery-card-1 img { object-position: 48% center; }
+    .gallery-card-2 img { object-position: 52% center; }
+    .gallery-card-3 img { object-position: 50% center; }
+    .gallery-card-4 img { object-position: center 55%; }
+    .gallery-card-5 img { object-position: center 50%; }
+    .gallery-card-6 img { object-position: 50% center; }
+    .gallery-card-7 img { object-position: 50% center; }
+
+    .gallery-caption {
+      position: absolute;
+      z-index: 2;
+      left: clamp(0.75rem, 1.3vw, 1.1rem);
+      right: clamp(0.75rem, 1.3vw, 1.1rem);
+      bottom: clamp(0.75rem, 1.4vw, 1.05rem);
+      text-align: left;
+      opacity: 0.86;
+      transform: translateY(3px);
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(.2,.8,.2,1);
+      pointer-events: none;
+    }
+    .gallery-caption b {
+      display: block;
+      color: #faf9f6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+    .gallery-caption small {
+      display: block;
+      margin-top: 0.18rem;
+      color: rgba(233, 225, 240, 0.82);
+    }
+    [dir="rtl"] .gallery-caption { text-align: right; }
+
+    /* Subtle hover elevation & scale-up */
+    .hero-gallery-card:hover,
+    .hero-gallery-card:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      border-color: rgba(86, 53, 111, 0.45);
+      box-shadow: 0 20px 42px rgba(27, 16, 40, 0.24);
+      z-index: 3;
+      outline: none;
+    }
+    .hero-gallery-card:hover img,
+    .hero-gallery-card:focus-visible img {
+      transform: scale(1.055);
+      filter: saturate(1) contrast(1.05) brightness(0.98);
+    }
+    .hero-gallery-card:hover::after,
+    .hero-gallery-card:focus-visible::after {
+      opacity: 0.9;
+    }
+    .hero-gallery-card:hover .gallery-caption,
+    .hero-gallery-card:focus-visible .gallery-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-gallery-card:focus-visible {
+      outline: 2px solid #56356f;
+      outline-offset: 2px;
+    }
+
+    .hero-gallery-footer {
+      position: relative;
+      z-index: 5;
+      width: min(100% - 2rem, 720px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .65rem;
+      text-align: center;
+      color: #333;
+      margin: .75rem auto .75rem;
+      padding: 0 .5rem;
+    }
+    .hero-gallery-footer p {
+      max-width: 500px;
+      font-size: clamp(.76rem, .95vw, .86rem);
+      line-height: 1.4;
+      color: #4a4a4a;
+    }
+    .hero-gallery-footer .btn-secondary {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      min-height: 0;
+      color: #111;
+      padding: .15rem .2rem;
+      font-size: .78rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: .22rem;
+      text-decoration-thickness: 1px;
+      box-shadow: none;
+    }
+    .hero-gallery-footer .btn-secondary span { display: inline-block; margin-left: .25rem; transition: transform .3s ease; }
+    .hero-gallery-footer .btn-secondary:hover { color: #56356f; box-shadow: none; transform: translateY(-1px); }
+    .hero-gallery-footer .btn-secondary:hover span { transform: translate(3px, -3px); }
+
+    /* Tablet responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-container { padding-top: 7.4rem; }
+      .hero-gallery-frame {
+        --marquee-gap: 10px;
+        height: clamp(210px, 32vh, 285px);
+        min-height: 205px;
+      }
+      .hero-gallery { animation-duration: 34s; }
+      .gallery-card-1 { --card-w: clamp(195px, 28vw, 250px); }
+      .gallery-card-2 { --card-w: clamp(170px, 24vw, 215px); }
+      .gallery-card-3 { --card-w: clamp(215px, 31vw, 275px); }
+      .gallery-card-4 { --card-w: clamp(185px, 26vw, 235px); }
+      .gallery-card-5 { --card-w: clamp(205px, 29vw, 260px); }
+      .gallery-card-6 { --card-w: clamp(165px, 23vw, 210px); }
+      .gallery-card-7 { --card-w: clamp(200px, 28vw, 255px); }
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 600px) {
+      .hero-container { padding: 6.6rem 0 .75rem; min-height: 100svh; }
+      .hero-eyebrow { max-width: calc(100% - 2rem); font-size: .53rem; letter-spacing: .13em; margin-bottom: .55rem; }
+      .hero-title { width: min(100% - 1.4rem, 450px); margin-bottom: .55rem; }
+      .hero-description { max-width: 350px; padding: 0 .65rem; font-size: .82rem; margin-bottom: .25rem; }
+      .hero-signature { gap: .48rem; margin-top: .4rem; font-size: .49rem; letter-spacing: .11em; }
+      .hero-gallery-frame {
+        --marquee-gap: 8px;
+        height: clamp(185px, 28vh, 235px);
+        min-height: 180px;
+        margin-top: .65rem;
+      }
+      .hero-gallery { animation-duration: 28s; }
+      .hero-gallery-card { border-radius: 11px; }
+      .gallery-card-1 { --card-w: 168px; --card-h: 85%; }
+      .gallery-card-2 { --card-w: 146px; --card-h: 96%; }
+      .gallery-card-3 { --card-w: 186px; --card-h: 81%; }
+      .gallery-card-4 { --card-w: 160px; --card-h: 94%; }
+      .gallery-card-5 { --card-w: 178px; --card-h: 83%; }
+      .gallery-card-6 { --card-w: 142px; --card-h: 95%; }
+      .gallery-card-7 { --card-w: 174px; --card-h: 87%; }
+      .gallery-caption { left: .6rem; right: .6rem; bottom: .6rem; }
+      .hero-gallery-footer { margin-top: .55rem; margin-bottom: .55rem; gap: .45rem; }
+      .hero-gallery-footer p { max-width: 330px; font-size: .74rem; }
+    }
+
+    /* Accessibility: respect prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-gallery-frame {
+        animation: none !important;
+        overflow-x: auto;
+      }
+      .hero-gallery {
+        animation: none !important;
+        transform: none !important;
+        padding-inline: clamp(1rem, 4vw, 3rem);
+      }
+      .hero-gallery-track[aria-hidden="true"] {
+        display: none;
+      }
+      .hero-gallery-card,
+      .hero-gallery-card img,
+      .gallery-caption {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* Scroll-responsive color environment shared by all existing sections */
+    .cinematic-wrapper { position: relative; z-index: 1; background: transparent; }
+    .scroll-color-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: rgb(var(--scroll-bg-rgb, 250, 249, 246));
+      background-image:
+        radial-gradient(ellipse at 13% 12%, rgba(214,197,229,.24), transparent 44%),
+        radial-gradient(ellipse at 88% 86%, rgba(180,155,203,.12), transparent 42%);
+    }
+    html, body { background: transparent !important; }
+    .cinematic-wrapper { background: transparent !important; }
+    .hero-container, .services-wrapper, .work-wrapper, .contact-wrapper, .footer-wrapper {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+    .cinematic-section { box-shadow: none; }
+
+    .services-wrapper { color: var(--color-ink); }
+    .services-header, .service-card { color: var(--color-ink); }
+    .service-card {
+      background: linear-gradient(145deg, rgba(250,249,246,.82), rgba(242,239,244,.72));
+      border-color: rgba(86,53,111,.2);
+      box-shadow: 0 18px 44px rgba(50,29,69,.09);
+      backdrop-filter: blur(14px);
+    }
+    .service-card.theme-1, .service-card.theme-2, .service-card.theme-3 { border-color: rgba(86,53,111,.2); }
+    .service-card:hover { border-color: rgba(86,53,111,.42); box-shadow: 0 24px 48px rgba(50,29,69,.16); }
+    .service-card h3 { color: var(--color-ink); }
+    .service-card p { color: #62586A; }
+    .card-number { color: rgba(86,53,111,.23); }
+    .service-badge, .section-pill {
+      color: var(--color-rich-purple);
+      background: rgba(180,155,203,.16);
+      border-color: rgba(86,53,111,.2);
+    }
+    .service-contact-btn {
+      background: var(--color-rich-purple);
+      color: var(--color-off-white);
+      box-shadow: 0 8px 20px rgba(86,53,111,.18);
+    }
+    .service-contact-btn:hover, .service-contact-btn:active {
+      background: var(--color-dark-purple);
+      color: var(--color-off-white);
+      box-shadow: 0 10px 24px rgba(50,29,69,.22);
+    }
+
+    .work-wrapper { color: var(--color-ink); }
+    .work-header-desc, .work-header-right { color: #51475a; }
+    .work-editorial-header { border-bottom-color: rgba(50,29,69,.2); }
+    .project-count-pill {
+      color: var(--color-dark-purple);
+      background: rgba(250,249,246,.38);
+      border-color: rgba(50,29,69,.22);
+    }
+    .work-card {
+      background: rgba(250,249,246,.82);
+      border-color: rgba(50,29,69,.17);
+      box-shadow: 0 16px 40px rgba(50,29,69,.12);
+    }
+    .work-card:hover {
+      background: rgba(250,249,246,.96);
+      border-color: rgba(50,29,69,.34);
+      box-shadow: 0 24px 48px rgba(50,29,69,.2);
+    }
+    .work-thumbnail { background: var(--color-dark-purple); }
+    .work-info { background: rgba(250,249,246,.96); border-top-color: rgba(86,53,111,.18); }
+    .work-info h3 { color: var(--color-ink); }
+    .work-info p { color: #62586A; }
+    .work-category-tag { color: var(--color-rich-purple); }
+    .work-card:hover .work-info h3 { color: var(--color-soft-violet); }
+    .editorial-card-number { background: rgba(27,16,40,.78); border-color: rgba(214,197,229,.42); color: var(--color-off-white); }
+    .work-hover-cta { background: var(--color-off-white); color: var(--color-dark-purple); }
+    .coming-soon-badge { background: var(--color-light-lilac); color: var(--color-dark-purple); }
+
+    .contact-wrapper {
+      color: var(--color-off-white);
+      border-top-color: rgba(250,249,246,.18);
+    }
+    .contact-bg-text { color: rgba(214,197,229,.075); }
+    .info-text h4 { color: var(--color-off-white); }
+    .contact-desc { color: rgba(250,249,246,.82); }
+    .response-time { color: rgba(250,249,246,.64); }
+    .contact-wrapper .section-pill {
+      color: var(--color-off-white);
+      background: rgba(250,249,246,.12);
+      border-color: rgba(250,249,246,.28);
+    }
+    .info-card, .glass-form-container {
+      background: rgba(27,16,40,.3);
+      border-color: rgba(214,197,229,.28);
+      box-shadow: 0 22px 52px rgba(27,16,40,.16);
+    }
+    .info-card:hover { background: rgba(27,16,40,.48); border-color: rgba(250,249,246,.56); }
+    .info-icon { background: rgba(214,197,229,.12); border-color: rgba(214,197,229,.28); }
+    .info-icon svg { stroke: var(--color-light-lilac); }
+    .info-text p, .card-arrow { color: rgba(250,249,246,.7); }
+    .form-input {
+      background: rgba(27,16,40,.36);
+      border-color: rgba(214,197,229,.32);
+      color: var(--color-off-white);
+    }
+    .form-input::placeholder { color: rgba(250,249,246,.58); }
+    .form-input:focus { border-color: var(--color-light-lilac); background: rgba(27,16,40,.56); box-shadow: 0 0 20px rgba(214,197,229,.15); }
+    select.form-input option { background-color: var(--color-dark-purple); color: var(--color-off-white); }
+    .submit-btn {
+      background: var(--color-off-white);
+      color: var(--color-dark-purple);
+      box-shadow: 0 8px 22px rgba(27,16,40,.2);
+    }
+    .submit-btn:hover { background: var(--color-light-lilac); box-shadow: 0 10px 26px rgba(27,16,40,.28); }
+    .final-cinematic-statement h3, .dot-separator { color: var(--color-light-lilac); }
+    .minimal-info-row { color: rgba(250,249,246,.66); border-top-color: rgba(214,197,229,.28); }
+
+    .footer-wrapper {
+      color: var(--color-off-white);
+      border-top-color: rgba(214,197,229,.2);
+    }
+    .footer-email-link, .footer-nav-col h5 { color: var(--color-light-lilac); }
+    .footer-email-link { border-bottom-color: rgba(214,197,229,.48); }
+    .footer-email-link:hover { color: var(--color-off-white); border-color: var(--color-off-white); }
+    .footer-brand-col p, .footer-nav-col a { color: rgba(250,249,246,.72); }
+    .footer-nav-col a:hover, .footer-legal a:hover { color: var(--color-light-lilac); }
+    .footer-grid { border-bottom-color: rgba(214,197,229,.18); }
+    .footer-bottom-row, .footer-legal a { color: rgba(250,249,246,.5); }
+
+    .video-modal { background: rgba(27,16,40,.96); }
+    .modal-video { border-color: rgba(214,197,229,.34); }
+    .close-modal-btn { background: rgba(214,197,229,.14); border-color: rgba(214,197,229,.35); color: var(--color-off-white); }
+    .close-modal-btn:hover { background: rgba(214,197,229,.24); }
+    ::selection { background: var(--color-light-lilac); color: var(--color-dark-purple); }
+  </style>
+  <style>
+    :root {
+      --color-ink: #21172b;
+      --color-rich-purple: #56356f;
+      --color-soft-violet: #80619d;
+      --color-light-lilac: #d6c5e5;
+      --ease-editorial: cubic-bezier(.2,.75,.25,1);
+      --type-hero: clamp(5.5rem, 7.2vw, 7rem);
+      --type-section: clamp(3.25rem, 4.6vw, 4.25rem);
+      --type-project: clamp(1.75rem, 2.35vw, 2.25rem);
+      --type-subhead: clamp(1.25rem, 1.65vw, 1.5rem);
+      --type-body: clamp(.9375rem, 1vw, 1.0625rem);
+      --type-nav: clamp(.8125rem, .92vw, .9375rem);
+      --type-label: .625rem;
+    }
+
+    html { scroll-behavior: smooth; scroll-snap-type: none !important; }
+    #home, #services, #work, #contact, .footer-wrapper { scroll-snap-align: none !important; }
+    .cinematic-wrapper { position: relative; }
+    .cinematic-section {
+      position: relative !important;
+      inset: auto !important;
+      height: auto !important;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: visible;
+      will-change: auto !important;
+      box-shadow: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+    #services { overflow: visible; }
+    #work { min-height: 100vh; }
+    #contact { min-height: 0; }
+    .footer-wrapper { position: relative !important; }
+
+    .section-pill, .project-count-pill, .service-badge { letter-spacing: .12em; }
+    .service-card, .work-card, .info-card, .glass-form-container {
+      border-radius: 1.1rem;
+      transition: transform .45s var(--ease-editorial), box-shadow .45s ease, border-color .35s ease, background .35s ease;
+    }
+    .service-card:hover, .work-card:hover, .info-card:hover { transform: translateY(-5px); }
+    .service-card:focus-within, .work-card:focus-within, .info-card:focus-within { outline: 2px solid #80619d; outline-offset: 3px; }
+    .work-thumbnail { overflow: hidden; }
+    .work-thumbnail video { transition: transform .7s var(--ease-editorial), filter .45s ease; }
+    .work-card:hover .work-thumbnail video { transform: scale(1.025); }
+    .work-hover-cta { backdrop-filter: blur(12px); }
+    .btn-secondary, .red-btn, .service-contact-btn, .submit-btn, .close-modal-btn {
+      transition: transform .3s var(--ease-editorial), box-shadow .3s ease, background-color .3s ease, color .3s ease;
+    }
+    :where(a, button, input, select, textarea, video):focus-visible {
+      outline: 2px solid #80619d;
+      outline-offset: 3px;
+    }
+    .contact-wrapper :where(a, button, input, select, textarea):focus-visible,
+    .footer-wrapper :where(a, button):focus-visible { outline-color: #e9e1f0; }
+
+    /* Premium floating navigation */
+    :where(section[id], footer[id]) { scroll-margin-top: 6.5rem; }
+    .top-header {
+      position: fixed !important;
+      inset: 0 0 auto;
+      z-index: 1002;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+      align-items: center;
+      width: 100%;
+      padding: 1.05rem clamp(1.25rem, 4vw, 4rem);
+      background: transparent;
+      border: 1px solid transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: padding .35s cubic-bezier(.2,.75,.25,1), background .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+      animation: navEntrance .72s cubic-bezier(.2,.75,.25,1) .08s both;
+    }
+    @keyframes navEntrance {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .top-header.scrolled {
+      padding-top: .66rem;
+      padding-bottom: .66rem;
+      background: rgba(250,249,246,.76);
+      border-bottom-color: rgba(86,53,111,.12);
+      box-shadow: 0 10px 35px rgba(33,23,43,.08);
+      backdrop-filter: blur(20px) saturate(1.28);
+      -webkit-backdrop-filter: blur(20px) saturate(1.28);
+    }
+    .logo-container { grid-column: 1; position: relative; z-index: 2; }
+    .header-actions { grid-column: 3; justify-self: end; gap: .65rem; z-index: 2; }
+    .top-header .glass-nav-bar {
+      position: absolute !important;
+      inset: 50% auto auto 50%;
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      margin: 0;
+      padding: .42rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 999px;
+      background: rgba(255,255,255,.5);
+      backdrop-filter: blur(24px) saturate(1.45);
+      -webkit-backdrop-filter: blur(24px) saturate(1.45);
+      box-shadow: 0 14px 40px rgba(45,31,59,.09), inset 0 1px 0 rgba(255,255,255,.82);
+      transform: translate(-50%,-50%);
+      z-index: 1;
+      transition: background .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .top-header.scrolled .glass-nav-bar {
+      background: rgba(255,255,255,.66);
+      border-color: rgba(255,255,255,.9);
+      box-shadow: 0 8px 25px rgba(45,31,59,.07), inset 0 1px 0 rgba(255,255,255,.9);
+    }
+    .nav-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--nav-indicator-width, 0px);
+      height: var(--nav-indicator-height, 0px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9c7db9, #72518d);
+      box-shadow: 0 5px 16px rgba(117,85,143,.25);
+      opacity: var(--nav-indicator-opacity, 0);
+      transform: translate(var(--nav-indicator-x, 0px), var(--nav-indicator-y, 0px));
+      transition: transform .42s cubic-bezier(.2,.8,.2,1), width .32s cubic-bezier(.2,.8,.2,1), height .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .nav-links { position: relative; z-index: 1; display: flex; align-items: center; gap: .16rem; }
+    .top-header .nav-links a {
+      display: block;
+      padding: .62rem .9rem;
+      border-radius: 999px;
+      color: #342a3c;
+      font-family: var(--font-ui);
+      font-size: var(--type-nav);
+      font-weight: 500;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      transition: color .24s ease;
+    }
+    .top-header .nav-links a::after { display: none; }
+    .top-header .nav-links a:is(:hover,:focus-visible,[aria-current="location"]) { color: #fff; }
+    .top-header .nav-links a:focus-visible { outline: 2px solid #56356f; outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) {
+      .top-header .glass-nav-bar:is(:hover, :focus-within) {
+        background: rgba(255,255,255,.82);
+        border-color: rgba(255,255,255,.96);
+        box-shadow: 0 16px 42px rgba(45,31,59,.13), inset 0 1px 0 rgba(255,255,255,.94);
+      }
+      .top-header.scrolled .glass-nav-bar:is(:hover, :focus-within) {
+        background: rgba(255,255,255,.9);
+        box-shadow: 0 12px 32px rgba(45,31,59,.12), inset 0 1px 0 rgba(255,255,255,.98);
+      }
+      .top-header .glass-nav-bar:is(:hover, :focus-within) .nav-indicator {
+        box-shadow: 0 6px 19px rgba(117,85,143,.34);
+      }
+    }
+    .top-header .lang-btn {
+      color: #111;
+      background: rgba(255,255,255,.94);
+      border-color: rgba(17,17,17,.18);
+    }
+    .top-header .red-btn.nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .76rem 1.1rem;
+      border-radius: 999px;
+      color: #fff;
+      background: #56356f;
+      border: 1px solid rgba(86,53,111,.88);
+      box-shadow: 0 6px 18px rgba(86,53,111,.18);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: var(--type-nav);
+      letter-spacing: .015em;
+      white-space: nowrap;
+      transition: color .28s ease, background .28s ease, box-shadow .3s ease, transform .3s cubic-bezier(.2,.75,.25,1);
+    }
+    .top-header .red-btn.nav-cta:hover {
+      color: #56356f;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 9px 24px rgba(86,53,111,.18);
+      transform: translateY(-2px);
+    }
+    .nav-cta-arrow { display: inline-block; transition: transform .28s cubic-bezier(.2,.75,.25,1); }
+    .nav-cta:hover .nav-cta-arrow { transform: translate(2px,-2px); }
+    .mobile-menu-toggle {
+      display: none;
+      gap: .55rem;
+      color: #342a3c;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(255,255,255,.78);
+      box-shadow: 0 6px 18px rgba(45,31,59,.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .menu-icon { width: 18px; height: 14px; position: relative; display: inline-block; flex: 0 0 18px; }
+    .menu-icon i {
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: top .28s ease, transform .28s ease, opacity .18s ease;
+    }
+    .menu-icon i:nth-child(1) { top: 1px; }
+    .menu-icon i:nth-child(2) { top: 6px; }
+    .menu-icon i:nth-child(3) { top: 11px; }
+    .mobile-menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(1) { top: 6px; transform: rotate(45deg); }
+    .mobile-menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2) { opacity: 0; }
+    .mobile-menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+    html.mobile-nav-open { overflow: hidden; }
+
+    @media (max-width: 1023px) {
+      .top-header { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .top-header .nav-links a { padding-left: .66rem; padding-right: .66rem; font-size: .62rem; }
+      .top-header .red-btn.nav-cta { padding: .68rem .85rem; }
+    }
+    @media (max-width: 980px) {
+      .top-header { grid-template-columns: minmax(0,1fr) auto; padding: .85rem 1.15rem; }
+      .top-header.scrolled { padding-top: .6rem; padding-bottom: .6rem; }
+      .header-actions { grid-column: 2; gap: .42rem; }
+      .top-header .glass-nav-bar {
+        inset: calc(100% + .35rem) 1rem auto auto;
+        width: min(360px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+        padding: .75rem;
+        border-radius: 1.35rem;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-9px) scale(.985);
+        transform-origin: top right;
+      }
+      .top-header .glass-nav-bar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+      .nav-links { flex-direction: column; align-items: stretch; gap: .18rem; }
+      .nav-links li { width: 100%; text-align: left; }
+      .top-header .nav-links a { padding: .82rem 1rem; font-size: .9rem; }
+      [dir="rtl"] .top-header .glass-nav-bar { inset-inline: auto 1rem; transform-origin: top left; }
+      .mobile-menu-toggle { display: inline-flex; z-index: 3; }
+    }
+    @media (max-width: 400px) {
+      .top-header { padding-inline: .7rem; }
+      .logo-img { height: 24px !important; }
+      .header-actions { gap: .22rem; }
+      .top-header .red-btn.nav-cta { min-height: 44px; padding: .68rem .64rem; font-size: .75rem; }
+      .top-header .lang-btn { min-width: 38px; min-height: 44px; padding-inline: .5rem; font-size: .72rem; }
+      .menu-icon { width: 16px; flex-basis: 16px; }
+      .menu-icon i { width: 16px; }
+      .mobile-menu-toggle [data-key="menuBtnText"] { display: none; }
+    }
+
+    /* Centralized cinematic type system */
+    body {
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: -.008em;
+      font-optical-sizing: auto;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      font-optical-sizing: auto;
+    }
+    p { text-wrap: pretty; }
+    button, input, select, textarea { font-family: var(--font-ui); }
+
+    #home .hero-title {
+      font-size: var(--type-hero);
+      font-weight: 300;
+      line-height: .94;
+      letter-spacing: -.055em;
+    }
+    #home .hero-title-bold {
+      color: #21172b !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+      font-weight: 300;
+    }
+    #home .hero-title-purple {
+      color: #56356f !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+      font-weight: 400;
+    }
+    .services-title-col h2,
+    .work-header-left h2,
+    .work-header h2,
+    #contact .contact-heading,
+    .final-cinematic-statement h2,
+    .footer-headline {
+      font-family: var(--font-display);
+      font-size: var(--type-section);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+    .services-title-col h2,
+    .work-header-left h2,
+    .work-header h2 {
+      color: #21172b !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    #contact .contact-heading,
+    .final-cinematic-statement h2,
+    .footer-headline {
+      color: #faf9f6 !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    .services-title-col h2 span,
+    .work-header-left h2 span {
+      color: #56356f !important;
+      background: none !important;
+      -webkit-text-fill-color: #56356f !important;
+    }
+    .footer-headline span {
+      color: #d6c5e5 !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+    }
+    .work-info h3 {
+      font-family: var(--font-display);
+      font-size: var(--type-project);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+    .service-card h3,
+    .info-text h4 {
+      font-family: var(--font-display);
+      font-size: var(--type-subhead);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    .hero-description,
+    .service-card p,
+    .work-info p,
+    .work-header-desc,
+    .hero-gallery-footer p,
+    .contact-desc,
+    .info-text p,
+    .response-time,
+    .footer-brand-col p,
+    .success-box p {
+      font-family: var(--font-ui);
+      font-size: var(--type-body);
+      font-weight: 400;
+      line-height: 1.68;
+      letter-spacing: -.012em;
+    }
+    .gallery-caption b { font-family: var(--font-display); font-size: clamp(.82rem, 1vw, .95rem); font-weight: 400; letter-spacing: -.015em; }
+    .work-info p, .service-card p { max-width: 42ch; }
+    .red-btn, .btn-secondary, .service-contact-btn, .submit-btn, .close-modal-btn {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      letter-spacing: -.005em;
+    }
+    .hero-eyebrow,
+    .hero-signature,
+    .availability-indicator,
+    .section-pill,
+    .service-badge,
+    .card-number,
+    .project-count-pill,
+    .editorial-card-number,
+    .mobile-project-counter,
+    .mobile-project-category,
+    .work-category-tag,
+    .work-hover-cta,
+    .work-progress-counter-text,
+    .work-swipe-hint,
+    .gallery-caption small,
+    .footer-nav-col h5 {
+      font-family: var(--font-accent);
+      font-size: var(--type-label);
+      font-weight: 400;
+      letter-spacing: .08em;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-eyebrow { color: #705b7d; letter-spacing: .12em; }
+    .hero-signature { color: #756b7d; letter-spacing: .08em; }
+    .section-pill, .service-badge, .project-count-pill { letter-spacing: .08em; }
+    .work-category-tag, .mobile-project-category { line-height: 1.45; }
+    .contact-bg-text { font-family: var(--font-display); font-weight: 300; letter-spacing: -.04em; }
+    .final-cinematic-statement h3 { font-family: var(--font-display); font-size: clamp(1rem, 1.2vw, 1.2rem); font-weight: 500; }
+    .footer-email-link { font-family: var(--font-ui); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.4rem); }
+    .mobile-menu-toggle, .success-close-btn { font-family: var(--font-ui); font-weight: 600; }
+    .success-box h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 2vw, 1.75rem); font-weight: 400; letter-spacing: -.025em; }
+    .form-input { font-family: var(--font-ui); font-size: var(--type-body); }
+    .footer-headline span { font-weight: 400; }
+
+    html[lang="ar"] #home .hero-title-bold,
+    html[lang="ar"] .services-title-col h2,
+    html[lang="ar"] .work-header-left h2,
+    html[lang="ar"] .work-header h2,
+    html[lang="ar"] #contact .contact-heading,
+    html[lang="ar"] .final-cinematic-statement h2,
+    html[lang="ar"] .footer-headline { font-weight: 400; }
+    @media (max-width: 1023px) {
+      :root {
+        --type-hero: clamp(4rem, 8.8vw, 5.25rem);
+        --type-section: clamp(2.75rem, 6vw, 3.5rem);
+        --type-project: clamp(1.5rem, 3vw, 1.9rem);
+      }
+    }
+    @media (max-width: 600px) {
+      :root {
+        --type-hero: clamp(2.75rem, 10vw, 4rem);
+        --type-section: clamp(2.35rem, 8vw, 3rem);
+        --type-project: clamp(1.4rem, 6vw, 1.75rem);
+        --type-subhead: clamp(1.15rem, 5vw, 1.35rem);
+        --type-body: clamp(.9375rem, 4vw, 1rem);
+      }
+      #home .hero-title { line-height: .98; letter-spacing: -.04em; margin-bottom: .65rem; }
+      .services-title-col h2, .work-header-left h2, .work-header h2,
+      #contact .contact-heading, .final-cinematic-statement h2, .footer-headline { line-height: 1.05; }
+      .hero-eyebrow, .hero-signature,
+      .availability-indicator, .section-pill, .service-badge,
+      .card-number, .project-count-pill, .editorial-card-number, .mobile-project-counter,
+      .mobile-project-category, .work-category-tag, .work-hover-cta,
+      .work-progress-counter-text, .work-swipe-hint, .gallery-caption small {
+        font-size: .625rem;
+      }
+    }
+
+    /* ABOUT section */
+    .about-editorial-section {
+      position: relative;
+      padding: clamp(4rem, 10vh, 6rem) clamp(1.5rem, 5vw, 5rem);
+      color: var(--color-ink, #21172b);
+      overflow: clip;
+    }
+    .about-container { position: relative; z-index: 1; width: min(100%, 1300px); margin-inline: auto; }
+    .about-editorial-grid {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(320px, .98fr);
+      align-items: center; gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    .about-copy-column { min-width: 0; }
+    .about-section-pill { margin-bottom: 1rem; }
+    .about-headline {
+      max-width: 12ch; margin: 0 0 1.35rem;
+      color: #21172b; font-family: var(--font-display);
+      font-size: var(--type-section); font-weight: 300;
+      letter-spacing: -.04em; line-height: 1.02; text-wrap: balance;
+    }
+    .about-intro {
+      max-width: 56ch; margin: 0; color: #514758;
+      font-family: var(--font-ui); font-size: clamp(1.02rem, 1.2vw, 1.16rem);
+      font-weight: 500; letter-spacing: -.02em; line-height: 1.72;
+    }
+    .about-story-copy {
+      display: grid; gap: .8rem; max-width: 58ch; margin-top: 1.15rem;
+      color: #62586a; font-family: var(--font-ui); font-size: var(--type-body);
+      font-weight: 400; letter-spacing: -.012em; line-height: 1.68;
+    }
+    .about-story-copy p { margin: 0; }
+    .about-image-frame {
+      width: 100%; min-width: 0; margin: 0; overflow: hidden;
+      border-radius: .75rem; line-height: 0;
+    }
+    .about-workflow-image {
+      display: block; width: 100%; height: auto; border-radius: inherit;
+      transform: scale(1); transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+    }
+    @media (hover: hover) {
+      .about-image-frame:hover .about-workflow-image { transform: scale(1.018); }
+    }
+    @media (max-width: 1023px) {
+      .about-editorial-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr); gap: clamp(2rem, 4vw, 3rem); }
+      .about-headline { font-size: clamp(2.8rem, 5.5vw, 3.65rem); }
+    }
+    @media (max-width: 700px) {
+      .about-editorial-section { padding: 4rem 1.5rem 4.5rem; }
+      .about-editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .about-headline { max-width: 12ch; font-size: var(--type-section); }
+      .about-image-frame { width: min(100%, 520px); margin-inline: auto; }
+    }
+
+    .footer-headline, .footer-headline span {
+      color: rgb(var(--footer-headline-rgb, 33, 23, 43)) !important;
+      background: none !important;
+      -webkit-text-fill-color: currentColor !important;
+      transition: color 180ms linear;
+    }
+
+    /* Progressive scroll reveals */
+    .animate-on-scroll { opacity: 1; transform: none; transition: none; will-change: auto; }
+    html.scroll-reveal-ready .animate-on-scroll:not(.is-visible) { opacity: 0; transform: translateY(30px); transition: opacity 950ms cubic-bezier(.22,1,.36,1), transform 950ms cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
+    html.scroll-reveal-ready .animate-on-scroll.is-visible { opacity: 1; transform: translateY(0); will-change: auto; }
+    .animate-on-scroll.delay-1 { transition-delay: 100ms; }
+    .animate-on-scroll.delay-2 { transition-delay: 200ms; }
+    .animate-on-scroll.delay-3 { transition-delay: 300ms; }
+    .animate-on-scroll.delay-4 { transition-delay: 400ms; }
+    html.scroll-reveal-ready .scroll-image-reveal:not(.media-revealed) { opacity: 0; scale: .97; transition: opacity 950ms cubic-bezier(.22,1,.36,1), scale 950ms cubic-bezier(.22,1,.36,1); will-change: opacity, scale; }
+    html.scroll-reveal-ready .scroll-image-reveal.media-revealed { opacity: 1; scale: 1; will-change: auto; }
+    .media-stagger-1 { transition-delay: 120ms !important; }
+    .media-stagger-2 { transition-delay: 260ms !important; }
+    .media-stagger-3 { transition-delay: 400ms !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .top-header, .hero-body { animation: none !important; }
+      .nav-indicator, .menu-icon i, .nav-cta-arrow, .about-workflow-image { transition: none !important; }
+      .animate-on-scroll, .scroll-image-reveal, html.scroll-reveal-ready .animate-on-scroll:not(.is-visible), html.scroll-reveal-ready .scroll-image-reveal:not(.media-revealed) { opacity: 1 !important; transform: none !important; translate: none !important; scale: 1 !important; transition: none !important; will-change: auto !important; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="cinematic-wrapper">
-    <!-- ================= HERO SECTION ================= -->
-    <section class="snap-section hero-container cinematic-section" id="home">
-      <video class="hero-bg-video" autoplay muted loop playsinline>
-        <source src="HERO.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-      <div class="hero-overlay"></div>
-      <div class="hero-glow-orb"></div>
+<div class="scroll-color-backdrop" aria-hidden="true"></div>
+<header class="top-header">
+  <div class="logo-container">
+    <img src="Logo.png" alt="OB EDITORR Logo" class="logo-img">
+  </div>
+  <div class="header-actions">
+    <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">العربية</button>
+    <a href="#contact" class="red-btn nav-cta"><span data-key="letsTalk">Start a Project</span><span class="nav-cta-arrow" aria-hidden="true">↗</span></a>
+    <button id="navToggleBtn" class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu" data-aria-key="menuLabel" aria-controls="glassNavBar" aria-expanded="false"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span data-key="menuBtnText">Menu</span>
+    </button>
+  </div>
+  <nav class="glass-nav-bar" id="glassNavBar" aria-label="Primary navigation" data-aria-key="primaryNav">
+    <span class="nav-indicator" aria-hidden="true"></span>
+    <ul class="nav-links">
+      <li><a href="#home" data-key="navHome" data-section-link="home" aria-current="location" onclick="closeMobileNav()">HOME</a></li>
+      <li><a href="#about" data-key="navAbout" data-section-link="about" onclick="closeMobileNav()">ABOUT</a></li>
+      <li><a href="#services" data-key="navServices" data-section-link="services" onclick="closeMobileNav()">SERVICES</a></li>
+      <li><a href="#work" data-key="navPortfolio" data-section-link="work" onclick="closeMobileNav()">PORTFOLIO</a></li>
+      <li><a href="#contact" data-key="contactPill" data-section-link="contact" onclick="closeMobileNav()">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
 
-      <header class="top-header">
-        <div class="logo-container">
-          <img src="Logo.png" alt="OB EDITORR Logo" class="logo-img">
-        </div>
-        <div class="header-actions">
-          <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">العربية</button>
-          <a href="#contact" class="red-btn" data-key="hireMe">Hire Me</a>
-          <button id="navToggleBtn" class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle navigation menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-            <span data-key="menuBtnText">Menu</span>
-          </button>
-          
-          <nav class="glass-nav-bar" id="glassNavBar">
-            <ul class="nav-links">
-              <li><a href="#home" data-key="navHome" onclick="closeMobileNav()">HOME</a></li>
-              <li><a href="#services" data-key="navServices" onclick="closeMobileNav()">SERVICES</a></li>
-              <li><a href="#work" data-key="navWork" onclick="closeMobileNav()">WORK</a></li>
-              <li><a href="#about" data-key="navAbout" onclick="closeMobileNav()">ABOUT</a></li>
-            </ul>
-          </nav>
-        </div>
-      </header>
+<div class="cinematic-wrapper">
+  <!-- ================= HERO SECTION ================= -->
+  <section class="snap-section hero-container cinematic-section" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-glow-orb"></div>
 
-      <main class="hero-body animate-on-scroll">
-        <h1 class="hero-title">
-          <span class="hero-title-bold" data-key="heroTitle1">Be in touch with your</span>
-          <span class="hero-title-purple" data-key="heroTitle2">IMAGINATION</span>
-        </h1>
-        <p class="hero-description" data-key="heroDesc">
-          Our work begins where imagination sparks: we shape ideas that don't exist yet and bring them to life.
-        </p>
-        <a href="#work" class="btn-secondary" data-key="watchCraft">Watch The Craft</a>
-      </main>
-    </section>
+    <main class="hero-body">
+      <p class="hero-eyebrow" data-key="heroEyebrow">INDEPENDENT VIDEO EDITOR <span>·</span> MOTION DESIGNER</p>
+      <h1 class="hero-title">
+        <span class="hero-title-bold" data-key="heroTitle1">Visual Stories.</span>
+        <span class="hero-title-purple" data-key="heroTitle2">Crafted to Inspire.</span>
+      </h1>
+      <p class="hero-description" data-key="heroDesc">
+        I transform raw footage into cinematic experiences through creative editing, motion graphics, and visual storytelling.
+      </p>
+      <div class="hero-signature" aria-label="Editing, motion design, and worldwide collaboration" data-aria-key="heroSignatureLabel">
+        <span data-key="heroCraft">EDITING · MOTION · COLOR</span><i aria-hidden="true"></i><span data-key="heroReach">REMOTE WORLDWIDE</span>
+      </div>
+    </main>
 
-    <!-- ================= SERVICES SECTION ================= -->
-    <section class="snap-section services-wrapper cinematic-section" id="services">
-      <div class="services-container">
-        <div class="services-header">
-          <div class="services-title-col animate-on-scroll">
-            <div class="section-pill">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
-              <span data-key="servicesPill">Services</span>
-            </div>
-            <h2 data-key="servicesHeading">What I Do</h2>
-          </div>
-        </div>
-
-        <div class="services-grid" id="servicesGrid">
-          <div class="service-card theme-1 animate-on-scroll delay-1 active-carousel-card">
-            <div>
-              <div class="service-card-top">
-                <div class="card-number">01</div>
-                <div class="service-badge">Cinematic</div>
-              </div>
-              <div class="service-img-wrapper"><img src="VE.jpg" alt="Video Editing" loading="lazy"></div>
-              <h3 data-key="card1Title">Video Editing</h3>
-              <p data-key="card1Desc">Transform raw footage into cinematic masterpieces with seamless transitions, precision color grading, and dynamic storytelling tailored to your brand's voice.</p>
-            </div>
-            <a href="#contact" class="service-contact-btn" data-key="contactMeBtn">CONTACT ME</a>
-          </div>
-
-          <div class="service-card theme-2 animate-on-scroll delay-2">
-            <div>
-              <div class="service-card-top">
-                <div class="card-number">02</div>
-                <div class="service-badge">Dynamic</div>
-              </div>
-              <div class="service-img-wrapper"><img src="MG.jpg" alt="Motion Graphic" loading="lazy"></div>
-              <h3 data-key="card2Title">Motion Graphic</h3>
-              <p data-key="card2Desc">Elevate your digital presence with eye-catching animations, kinetic typography, and engaging visual effects that simplify complex ideas and captivate viewers.</p>
-            </div>
-            <a href="#contact" class="service-contact-btn" data-key="contactMeBtn">CONTACT ME</a>
-          </div>
-
-          <div class="service-card theme-3 animate-on-scroll delay-3">
-            <div>
-              <div class="service-card-top">
-                <div class="card-number">03</div>
-                <div class="service-badge">Identity</div>
-              </div>
-              <div class="service-img-wrapper"><img src="LA.jpg" alt="Logo Animation" loading="lazy"></div>
-              <h3 data-key="card3Title">Logo Animation</h3>
-              <p data-key="card3Desc">Bring your static brand identity to life. We create custom, professional logo reveals that leave a memorable and lasting impression in just a few seconds.</p>
-            </div>
-            <a href="#contact" class="service-contact-btn" data-key="contactMeBtn">CONTACT ME</a>
-          </div>
+    <!-- Continuous Seamless Infinite Cinematic Filmstrip -->
+    <div class="hero-gallery-frame" aria-label="Selected cinematic projects">
+      <div class="hero-gallery" id="heroGallery">
+        <div class="hero-gallery-track">
+          <a class="hero-gallery-card gallery-card-1" href="#work" aria-label="Cinematic filmmaking — view selected work">
+            <img src="assets/hero-gallery/cinema.jpg" alt="Cinematic film set with a camera and glowing screen" fetchpriority="high">
+            <span class="gallery-caption"><b>After the Cut</b><small>CINEMATIC</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-2" href="#work" aria-label="Fashion film — view selected work">
+            <img src="assets/hero-gallery/fashion.jpg" alt="Fashion editorial in dramatic city light" fetchpriority="high">
+            <span class="gallery-caption"><b>Form & Motion</b><small>FASHION</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-3" href="#work" aria-label="Travel filmmaking — view selected work">
+            <img src="assets/hero-gallery/coast.jpg" alt="Desert highway winding between red rock mountains" fetchpriority="high">
+            <span class="gallery-caption"><b>The Long Way</b><small>TRAVEL</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-4" href="#work" aria-label="Commercial film — view selected work">
+            <img src="assets/hero-gallery/ocean.jpg" alt="Ocean waves catching the light" loading="eager">
+            <span class="gallery-caption"><b>Undertow</b><small>COMMERCIAL</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-5" href="#work" aria-label="Creative storytelling — view selected work">
+            <img src="assets/hero-gallery/city.jpg" alt="London’s Tower Bridge and skyline" loading="eager">
+            <span class="gallery-caption"><b>City in Motion</b><small>STORY</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-6" href="#work" aria-label="Suspense film — view selected work">
+            <img src="assets/hero-gallery/night.jpg" alt="Neon-lit city street after dark" loading="eager">
+            <span class="gallery-caption"><b>Night Signal</b><small>SUSPENSE</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-7" href="#work" aria-label="Motion design — view selected work">
+            <img src="assets/hero-gallery/motion.jpg" alt="A viewer immersed in a colorful virtual reality scene" loading="eager">
+            <span class="gallery-caption"><b>Future Memory</b><small>MOTION DESIGN</small></span>
+          </a>
         </div>
 
-        <!-- Mobile Carousel Progress Indicator & Swipe Hint -->
-        <div class="carousel-progress-indicator" id="carouselProgress">
-          <span class="indicator-dot active" data-index="0"></span>
-          <span class="indicator-dot" data-index="1"></span>
-          <span class="indicator-dot" data-index="2"></span>
-        </div>
-        <div class="carousel-swipe-hint" data-key="swipeHint">
-          Swipe to explore →
-        </div>
-
-        <!-- Mobile Carousel Navigation Buttons -->
-        <div class="services-nav-controls">
-          <button class="service-arrow-btn" onclick="scrollServices('left')" aria-label="Scroll left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button class="service-arrow-btn" onclick="scrollServices('right')" aria-label="Scroll right">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
+        <!-- Duplicated track for seamless infinite marquee loop -->
+        <div class="hero-gallery-track" aria-hidden="true">
+          <a class="hero-gallery-card gallery-card-1" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/cinema.jpg" alt="">
+            <span class="gallery-caption"><b>After the Cut</b><small>CINEMATIC</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-2" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/fashion.jpg" alt="">
+            <span class="gallery-caption"><b>Form & Motion</b><small>FASHION</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-3" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/coast.jpg" alt="">
+            <span class="gallery-caption"><b>The Long Way</b><small>TRAVEL</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-4" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/ocean.jpg" alt="">
+            <span class="gallery-caption"><b>Undertow</b><small>COMMERCIAL</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-5" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/city.jpg" alt="">
+            <span class="gallery-caption"><b>City in Motion</b><small>STORY</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-6" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/night.jpg" alt="">
+            <span class="gallery-caption"><b>Night Signal</b><small>SUSPENSE</small></span>
+          </a>
+          <a class="hero-gallery-card gallery-card-7" href="#work" tabindex="-1">
+            <img src="assets/hero-gallery/motion.jpg" alt="">
+            <span class="gallery-caption"><b>Future Memory</b><small>MOTION DESIGN</small></span>
+          </a>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- ================= WORK / PORTFOLIO SECTION (EXCLUDED FROM PINNING) ================= -->
-    <section class="snap-section auto-height work-wrapper" id="work">
-      <div class="work-container">
-        <!-- Desktop Editorial Header -->
-        <div class="work-editorial-header animate-on-scroll">
-          <div class="work-header-left">
-            <div class="section-pill" style="margin-bottom: 0;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
-              <span data-key="workPill">Portfolio</span>
+    <div class="hero-gallery-footer">
+      <p data-key="galleryNote">Every cut has a rhythm. Every frame has a feeling.</p>
+      <a href="#work" class="btn-secondary" data-key="watchCraft">Explore My Work <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES SECTION ================= -->
+  <section class="snap-section services-wrapper cinematic-section" id="services">
+    <div class="services-container">
+      <div class="services-header">
+        <div class="services-title-col animate-on-scroll">
+          <div class="section-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
+            <span data-key="servicesPill">Services</span>
+          </div>
+          <h2 data-key="servicesHeading">What I Do</h2>
+        </div>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <div class="service-card theme-1 animate-on-scroll delay-1 active-carousel-card">
+          <div>
+            <div class="service-card-top">
+              <div class="card-number">01</div>
+              <div class="service-badge">Cinematic</div>
             </div>
-            <h2 data-key="workHeading">SELECTED <span>WORKS</span></h2>
+            <div class="service-img-wrapper"><img src="VE.jpg" alt="Video Editing" loading="lazy" class="scroll-image-reveal media-stagger-1"></div>
+            <h3 data-key="card1Title">Video Editing</h3>
+            <p data-key="card1Desc">Transform raw footage into cinematic masterpieces with seamless transitions, precision color grading, and dynamic storytelling tailored to your brand's voice.</p>
           </div>
-          <div class="work-header-right">
-            <span class="project-count-pill">11 PROJECTS</span>
-            <p class="work-header-desc" data-key="workHeaderDesc">A cinematic archive of high-end storytelling, precision editing, and visionary motion design.</p>
-          </div>
+          <a href="#contact" class="service-contact-btn" data-key="contactMeBtn">CONTACT ME</a>
         </div>
 
-        <!-- Mobile Fallback Header -->
-        <div class="work-header animate-on-scroll">
+        <div class="service-card theme-2 animate-on-scroll delay-2">
+          <div>
+            <div class="service-card-top">
+              <div class="card-number">02</div>
+              <div class="service-badge">Dynamic</div>
+            </div>
+            <div class="service-img-wrapper"><img src="MG.jpg" alt="Motion Graphic" loading="lazy" class="scroll-image-reveal media-stagger-2"></div>
+            <h3 data-key="card2Title">Motion Graphic</h3>
+            <p data-key="card2Desc">Elevate your digital presence with eye-catching animations, kinetic typography, and engaging visual effects that simplify complex ideas and captivate viewers.</p>
+          </div>
+          <a href="#contact" class="service-contact-btn" data-key="contactMeBtn">CONTACT ME</a>
+        </div>
+
+        <div class="service-card theme-3 animate-on-scroll delay-3">
+          <div>
+            <div class="service-card-top">
+              <div class="card-number">03</div>
+              <div class="service-badge">Identity</div>
+            </div>
+            <div class="service-img-wrapper"><img src="LA.jpg" alt="Logo Animation" loading="lazy" class="scroll-image-reveal media-stagger-3"></div>
+            <h3 data-key="card3Title">Logo Animation</h3>
+            <p data-key="card3Desc">Bring your static brand identity to life. We create custom, professional logo reveals that leave a memorable and lasting impression in just a few seconds.</p>
+          </div>
+          <a href="#contact" class="service-contact-btn" data-key="contactMeBtn">CONTACT ME</a>
+        </div>
+      </div>
+
+      <!-- Mobile Carousel Progress Indicator & Swipe Hint -->
+      <div class="carousel-progress-indicator" id="carouselProgress">
+        <span class="indicator-dot active" data-index="0"></span>
+        <span class="indicator-dot" data-index="1"></span>
+        <span class="indicator-dot" data-index="2"></span>
+      </div>
+      <div class="carousel-swipe-hint" data-key="swipeHint">
+        Swipe to explore →
+      </div>
+
+      <!-- Mobile Carousel Navigation Buttons -->
+      <div class="services-nav-controls">
+        <button class="service-arrow-btn" onclick="scrollServices('left')" aria-label="Scroll left">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="service-arrow-btn" onclick="scrollServices('right')" aria-label="Scroll right">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK / PORTFOLIO SECTION ================= -->
+  <section class="snap-section auto-height work-wrapper" id="work">
+    <div class="work-container">
+      <!-- Desktop Editorial Header -->
+      <div class="work-editorial-header animate-on-scroll">
+        <div class="work-header-left">
           <div class="section-pill" style="margin-bottom: 0;">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
             <span data-key="workPill">Portfolio</span>
           </div>
-          <h2 data-key="workHeading">Selected <span>Works</span></h2>
+          <h2 data-key="workHeading">SELECTED <span>WORKS</span></h2>
         </div>
-
-        <div class="work-grid" id="workGrid">
-          <!-- Project 01 (Featured Hero Large Card) -->
-          <div class="work-card animate-on-scroll delay-1" data-index="0">
-            <div class="editorial-card-number">01 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">01 / 11</span>
-              <span class="mobile-project-category">COMMERCIAL · MOTION GRAPHICS</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="ADS.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">COMMERCIAL · MOTION GRAPHICS · COLOR GRADING</div>
-              <h3 data-key="workAdsTitle">Commercial Catalyst</h3>
-              <p data-key="workAdsDesc">Strategic, high-conversion commercial spots meticulously engineered to captivate audiences and elevate brand ROI.</p>
-            </div>
-          </div>
-
-          <!-- Project 02 -->
-          <div class="work-card animate-on-scroll delay-2" data-index="1">
-            <div class="editorial-card-number">02 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">02 / 11</span>
-              <span class="mobile-project-category">PERFORMANCE · ADS</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="Ads (2).mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">PERFORMANCE · ADS</div>
-              <h3 data-key="workAds2Title">Commercial Suite II</h3>
-              <p data-key="workAds2Desc">Result-driven performance advertising blending striking visual aesthetics with persuasive narrative pacing.</p>
-            </div>
-          </div>
-
-          <!-- Project 03 -->
-          <div class="work-card animate-on-scroll delay-1" data-index="2">
-            <div class="editorial-card-number">03 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">03 / 11</span>
-              <span class="mobile-project-category">SOCIAL MEDIA · RETENTION</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="CHALLENGE.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">SOCIAL MEDIA · RETENTION</div>
-              <h3 data-key="workChallengeTitle">Viral Immersion</h3>
-              <p data-key="workChallengeDesc">High-retention editing crafted for viral momentum, marrying kinetic pacing with flawless audiovisual synchronization.</p>
-            </div>
-          </div>
-
-          <!-- Project 04 -->
-          <div class="work-card animate-on-scroll delay-2" data-index="3">
-            <div class="editorial-card-number">04 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">04 / 11</span>
-              <span class="mobile-project-category">UI/UX · TECH VISUALS</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="CUT&CODE.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">UI/UX · TECH VISUALS</div>
-              <h3 data-key="workCutCodeTitle">Code & Kinetic</h3>
-              <p data-key="workCutCodeDesc">Sleek, futuristic UI/UX animations and tech-forward visual sequences tailored for high-growth software brands.</p>
-            </div>
-          </div>
-
-          <!-- Project 05 -->
-          <div class="work-card animate-on-scroll delay-3" data-index="4">
-            <div class="editorial-card-number">05 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">05 / 11</span>
-              <span class="mobile-project-category">SOFTWARE · MOTION DESIGN</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="CUT&CODE 2.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">SOFTWARE · MOTION DESIGN</div>
-              <h3 data-key="workCutCode2Title">Digital Architecture</h3>
-              <p data-key="workCutCode2Desc">Advanced software visualization and sophisticated coding aesthetics brought to life through dynamic motion design.</p>
-            </div>
-          </div>
-
-          <!-- Project 06 -->
-          <div class="work-card animate-on-scroll delay-1" data-index="5">
-            <div class="editorial-card-number">06 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">06 / 11</span>
-              <span class="mobile-project-category">BRAND IDENTITY · DESIGN</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="DESIGNEE.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">BRAND IDENTITY · DESIGN</div>
-              <h3 data-key="workDesigneeTitle">Aesthetic Matrix</h3>
-              <p data-key="workDesigneeDesc">An avant-garde exploration of brand identity, typography, and artistic motion composition.</p>
-            </div>
-          </div>
-
-          <!-- Project 07 -->
-          <div class="work-card animate-on-scroll delay-2" data-index="6">
-            <div class="editorial-card-number">07 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">07 / 11</span>
-              <span class="mobile-project-category">CINEMATIC NARRATIVE</span>
-            </div>
-            <span class="coming-soon-badge" data-key="comingSoon">Coming Soon</span>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="DHALIA coming soon.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">CINEMATIC NARRATIVE</div>
-              <h3 data-key="workDhaliaTitle">Project Dhalia</h3>
-              <p data-key="workDhaliaDesc">An upcoming cinematic masterpiece pushing the boundaries of moody storytelling and elite color grading.</p>
-            </div>
-          </div>
-
-          <!-- Project 08 -->
-          <div class="work-card animate-on-scroll delay-1" data-index="7">
-            <div class="editorial-card-number">08 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">08 / 11</span>
-              <span class="mobile-project-category">GAMING · KINETIC INTRO</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="GAMING INTRO.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">GAMING · KINETIC INTRO</div>
-              <h3 data-key="workGamingTitle">Neon Nexus Gaming</h3>
-              <p data-key="workGamingDesc">High-octane, adrenaline-fueled intro sequences infused with explosive kinetic typography and immersive sound design.</p>
-            </div>
-          </div>
-
-          <!-- Project 09 -->
-          <div class="work-card animate-on-scroll delay-2" data-index="8">
-            <div class="editorial-card-number">09 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">09 / 11</span>
-              <span class="mobile-project-category">PRODUCT SHOWCASE · CORPORATE</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="HB Tronics.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">PRODUCT SHOWCASE · CORPORATE</div>
-              <h3 data-key="workHBTronicsTitle">Precision Electronics</h3>
-              <p data-key="workHBTronicsDesc">High-end product cinematography and corporate visual branding highlighting sleek technological engineering.</p>
-            </div>
-          </div>
-
-          <!-- Project 10 -->
-          <div class="work-card animate-on-scroll delay-1" data-index="9">
-            <div class="editorial-card-number">10 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">10 / 11</span>
-              <span class="mobile-project-category">VIDEO RESUME · EDITING</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="RESUME.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">VIDEO RESUME · EDITING</div>
-              <h3 data-key="workResumeTitle">Visionary CV</h3>
-              <p data-key="workResumeDesc">A disruptive, professionally crafted video resume redefining career presentation through cinematic mastery.</p>
-            </div>
-          </div>
-
-          <!-- Project 11 -->
-          <div class="work-card animate-on-scroll delay-2" data-index="10">
-            <div class="editorial-card-number">11 / 11</div>
-            <div class="mobile-work-meta">
-              <span class="mobile-project-counter">11 / 11</span>
-              <span class="mobile-project-category">DOCUMENTARY · TRAVEL</span>
-            </div>
-            <div class="work-thumbnail">
-              <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-              <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
-              <video src="TOUGGOURT.mp4" muted playsinline preload="metadata"></video>
-            </div>
-            <div class="work-info">
-              <div class="work-category-tag">DOCUMENTARY · TRAVEL</div>
-              <h3 data-key="workTouggourtTitle">Oasis Chronicle</h3>
-              <p data-key="workTouggourtDesc">A breathtaking documentary-style visual odyssey capturing the rich cultural heritage and landscapes of Touggourt.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mobile Work Carousel Progress Navigation & Swipe Hint -->
-        <div class="work-progress-wrapper" id="workProgressWrapper">
-          <div class="work-progress-track">
-            <div class="work-progress-thumb" id="workProgressThumb"></div>
-          </div>
-          <div class="work-progress-counter-text" id="workProgressCounterText">01 / 11</div>
-        </div>
-        <div class="work-swipe-hint" data-key="workSwipeHint">
-          Swipe to explore →
+        <div class="work-header-right">
+          <span class="project-count-pill">11 PROJECTS</span>
+          <p class="work-header-desc" data-key="workHeaderDesc">A cinematic archive of high-end storytelling, precision editing, and visionary motion design.</p>
         </div>
       </div>
-    </section>
 
-    <!-- Fullscreen Video Popup Modal -->
-    <div class="video-modal" id="videoModal">
-      <div class="modal-content-wrapper">
-        <button class="close-modal-btn" id="closeModalBtn" data-key="closeBtn">✕ Close</button>
-        <video class="modal-video" id="modalVideoPlayer" controls playsinline></video>
+      <!-- Mobile Fallback Header -->
+      <div class="work-header animate-on-scroll">
+        <div class="section-pill" style="margin-bottom: 0;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
+          <span data-key="workPill">Portfolio</span>
+        </div>
+        <h2 data-key="workHeading">Selected <span>Works</span></h2>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+        <!-- Project 01 -->
+        <div class="work-card animate-on-scroll delay-1" data-index="0">
+          <div class="editorial-card-number">01 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">01 / 11</span>
+            <span class="mobile-project-category">COMMERCIAL · MOTION GRAPHICS</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="ADS.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">COMMERCIAL · MOTION GRAPHICS · COLOR GRADING</div>
+            <h3 data-key="workAdsTitle">Commercial Catalyst</h3>
+            <p data-key="workAdsDesc">Strategic, high-conversion commercial spots meticulously engineered to captivate audiences and elevate brand ROI.</p>
+          </div>
+        </div>
+
+        <!-- Project 02 -->
+        <div class="work-card animate-on-scroll delay-2" data-index="1">
+          <div class="editorial-card-number">02 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">02 / 11</span>
+            <span class="mobile-project-category">PERFORMANCE · ADS</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="Ads (2).mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">PERFORMANCE · ADS</div>
+            <h3 data-key="workAds2Title">Commercial Suite II</h3>
+            <p data-key="workAds2Desc">Result-driven performance advertising blending striking visual aesthetics with persuasive narrative pacing.</p>
+          </div>
+        </div>
+
+        <!-- Project 03 -->
+        <div class="work-card animate-on-scroll delay-1" data-index="2">
+          <div class="editorial-card-number">03 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">03 / 11</span>
+            <span class="mobile-project-category">SOCIAL MEDIA · RETENTION</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="CHALLENGE.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">SOCIAL MEDIA · RETENTION</div>
+            <h3 data-key="workChallengeTitle">Viral Immersion</h3>
+            <p data-key="workChallengeDesc">High-retention editing crafted for viral momentum, marrying kinetic pacing with flawless audiovisual synchronization.</p>
+          </div>
+        </div>
+
+        <!-- Project 04 -->
+        <div class="work-card animate-on-scroll delay-2" data-index="3">
+          <div class="editorial-card-number">04 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">04 / 11</span>
+            <span class="mobile-project-category">UI/UX · TECH VISUALS</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="CUT&CODE.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">UI/UX · TECH VISUALS</div>
+            <h3 data-key="workCutCodeTitle">Code & Kinetic</h3>
+            <p data-key="workCutCodeDesc">Sleek, futuristic UI/UX animations and tech-forward visual sequences tailored for high-growth software brands.</p>
+          </div>
+        </div>
+
+        <!-- Project 05 -->
+        <div class="work-card animate-on-scroll delay-3" data-index="4">
+          <div class="editorial-card-number">05 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">05 / 11</span>
+            <span class="mobile-project-category">SOFTWARE · MOTION DESIGN</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="CUT&CODE 2.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">SOFTWARE · MOTION DESIGN</div>
+            <h3 data-key="workCutCode2Title">Digital Architecture</h3>
+            <p data-key="workCutCode2Desc">Advanced software visualization and sophisticated coding aesthetics brought to life through dynamic motion design.</p>
+          </div>
+        </div>
+
+        <!-- Project 06 -->
+        <div class="work-card animate-on-scroll delay-1" data-index="5">
+          <div class="editorial-card-number">06 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">06 / 11</span>
+            <span class="mobile-project-category">BRAND IDENTITY · DESIGN</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="DESIGNEE.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">BRAND IDENTITY · DESIGN</div>
+            <h3 data-key="workDesigneeTitle">Aesthetic Matrix</h3>
+            <p data-key="workDesigneeDesc">An avant-garde exploration of brand identity, typography, and artistic motion composition.</p>
+          </div>
+        </div>
+
+        <!-- Project 07 -->
+        <div class="work-card animate-on-scroll delay-2" data-index="6">
+          <div class="editorial-card-number">07 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">07 / 11</span>
+            <span class="mobile-project-category">CINEMATIC NARRATIVE</span>
+          </div>
+          <span class="coming-soon-badge" data-key="comingSoon">Coming Soon</span>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="DHALIA coming soon.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">CINEMATIC NARRATIVE</div>
+            <h3 data-key="workDhaliaTitle">Project Dhalia</h3>
+            <p data-key="workDhaliaDesc">An upcoming cinematic masterpiece pushing the boundaries of moody storytelling and elite color grading.</p>
+          </div>
+        </div>
+
+        <!-- Project 08 -->
+        <div class="work-card animate-on-scroll delay-1" data-index="7">
+          <div class="editorial-card-number">08 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">08 / 11</span>
+            <span class="mobile-project-category">GAMING · KINETIC INTRO</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="GAMING INTRO.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">GAMING · KINETIC INTRO</div>
+            <h3 data-key="workGamingTitle">Neon Nexus Gaming</h3>
+            <p data-key="workGamingDesc">High-octane, adrenaline-fueled intro sequences infused with explosive kinetic typography and immersive sound design.</p>
+          </div>
+        </div>
+
+        <!-- Project 09 -->
+        <div class="work-card animate-on-scroll delay-2" data-index="8">
+          <div class="editorial-card-number">09 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">09 / 11</span>
+            <span class="mobile-project-category">PRODUCT SHOWCASE · CORPORATE</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="HB Tronics.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">PRODUCT SHOWCASE · CORPORATE</div>
+            <h3 data-key="workHBTronicsTitle">Precision Electronics</h3>
+            <p data-key="workHBTronicsDesc">High-end product cinematography and corporate visual branding highlighting sleek technological engineering.</p>
+          </div>
+        </div>
+
+        <!-- Project 10 -->
+        <div class="work-card animate-on-scroll delay-1" data-index="9">
+          <div class="editorial-card-number">10 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">10 / 11</span>
+            <span class="mobile-project-category">VIDEO RESUME · EDITING</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="RESUME.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">VIDEO RESUME · EDITING</div>
+            <h3 data-key="workResumeTitle">Visionary CV</h3>
+            <p data-key="workResumeDesc">A disruptive, professionally crafted video resume redefining career presentation through cinematic mastery.</p>
+          </div>
+        </div>
+
+        <!-- Project 11 -->
+        <div class="work-card animate-on-scroll delay-2" data-index="10">
+          <div class="editorial-card-number">11 / 11</div>
+          <div class="mobile-work-meta">
+            <span class="mobile-project-counter">11 / 11</span>
+            <span class="mobile-project-category">DOCUMENTARY · TRAVEL</span>
+          </div>
+          <div class="work-thumbnail">
+            <div class="work-hover-cta" data-key="watchProjectCTA">WATCH PROJECT →</div>
+            <video src="TOUGGOURT.mp4" class="scroll-image-reveal" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="work-info">
+            <div class="work-category-tag">DOCUMENTARY · TRAVEL</div>
+            <h3 data-key="workTouggourtTitle">Oasis Chronicle</h3>
+            <p data-key="workTouggourtDesc">A breathtaking documentary-style visual odyssey capturing the rich cultural heritage and landscapes of Touggourt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Work Carousel Progress Navigation & Swipe Hint -->
+      <div class="work-progress-wrapper" id="workProgressWrapper">
+        <div class="work-progress-track">
+          <div class="work-progress-thumb" id="workProgressThumb"></div>
+        </div>
+        <div class="work-progress-counter-text" id="workProgressCounterText">01 / 11</div>
+      </div>
+      <div class="work-swipe-hint" data-key="workSwipeHint">
+        Swipe to explore →
       </div>
     </div>
+  </section>
 
-    <!-- Success Popup -->
-    <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-      <div class="success-box">
-        <div class="success-icon">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <!-- ================= ABOUT SECTION ================= -->
+  <section class="snap-section auto-height about-editorial-section" id="about" aria-labelledby="about-title">
+    <div class="about-container">
+      <div class="about-editorial-grid">
+        <div class="about-copy-column">
+          <div class="section-pill about-section-pill animate-on-scroll">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle></svg>
+            <span data-key="aboutSectionLabel">ABOUT / 001</span>
+          </div>
+          <h2 class="about-headline animate-on-scroll" id="about-title" data-key="aboutTitle">Behind every frame, there’s a story.</h2>
+          <p class="about-intro animate-on-scroll delay-1" data-key="aboutIntro">I’m the creative mind behind OB EDITORR, a video editing and motion design brand focused on transforming raw footage into meaningful visual experiences.</p>
+          <div class="about-story-copy animate-on-scroll delay-2">
+            <p data-key="aboutParagraph1">I combine creative storytelling, precise editing, and motion design to create content that captures attention, communicates ideas, and leaves a lasting impression.</p>
+            <p data-key="aboutParagraph2">From cinematic edits and engaging short-form content to motion graphics and visual identities, my approach is built around one belief: every detail matters.</p>
+          </div>
         </div>
-        <h3 id="successTitle" data-key="successTitle">Thank you!</h3>
-        <p data-key="successMsg">Thanks for contacting us. Your request has been received and I'll get back to you within 24 hours.</p>
-        <button type="button" class="success-close-btn" id="successCloseBtn" data-key="successClose">GOT IT</button>
+        <figure class="about-image-frame" role="img" aria-label="Video editing workstation showing a multitrack timeline in a dim studio." data-aria-key="aboutImageAlt">
+          <img src="assets/about-video-editing-workstation.jpg" alt="" width="1800" height="2250" loading="lazy" decoding="async" class="about-workflow-image scroll-image-reveal media-stagger-2">
+        </figure>
       </div>
     </div>
+  </section>
 
-    <!-- ================= CONTACT SECTION ================= -->
-    <section class="snap-section auto-height contact-wrapper cinematic-section" id="contact">
-      <div class="contact-bg-text" data-key="contactBgText">COLLABORATE</div>
-      
-      <div class="contact-container">
-        <div class="contact-info-col animate-on-scroll">
-          <div class="section-pill" style="width: fit-content; margin-bottom: 1.2rem;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
-            <span data-key="contactPill">CONTACT</span>
-          </div>
-          
-          <h2 class="contact-heading" data-key="contactHeading">LET'S CREATE SOMETHING</h2>
-          <p class="contact-desc" data-key="contactDesc">
-            Have a project in mind? Let's bring it to life through motion.
-          </p>
-
-          <div class="availability-indicator">
-            <span class="pulse-dot"></span>
-            <span data-key="availabilityText">AVAILABLE FOR NEW PROJECTS</span>
-          </div>
-          <p class="response-time" data-key="responseTime">Usually responding within 24 hours</p>
-
-          <div class="contact-cards-group">
-            <a href="mailto:bgusama65@gmail.com" class="info-card">
-              <div class="info-card-left">
-                <div class="info-icon">
-                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </div>
-                <div class="info-text">
-                  <h4 data-key="cardEmailTitle">Email</h4>
-                  <p>bgusama65@gmail.com</p>
-                </div>
-              </div>
-              <span class="card-arrow">↗</span>
-            </a>
-
-            <a href="https://instagram.com/ob_editorr" target="_blank" class="info-card">
-              <div class="info-card-left">
-                <div class="info-icon">
-                  <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                </div>
-                <div class="info-text">
-                  <h4 data-key="cardInstaTitle">Instagram</h4>
-                  <p>@ob_editorr</p>
-                </div>
-              </div>
-              <span class="card-arrow">↗</span>
-            </a>
-
-            <a href="#work" class="info-card">
-              <div class="info-card-left">
-                <div class="info-icon">
-                  <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                </div>
-                <div class="info-text">
-                  <h4 data-key="cardShowreelTitle">Showreel</h4>
-                  <p data-key="cardShowreelSub">Watch Now !!</p>
-                </div>
-              </div>
-              <span class="card-arrow">▶</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-form-col animate-on-scroll delay-2">
-          <div class="glass-form-container">
-            <form id="contactForm" action="https://formsubmit.co/bgusama65@gmail.com" method="POST">
-              <input type="hidden" name="_subject" value="New Project Inquiry from OB EDITORR Website!">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
-              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-              
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <input type="text" name="name" class="form-input" placeholder="Your name" data-placeholder="namePlaceholder" required>
-                </div>
-                <div class="form-group">
-                  <input type="email" name="email" class="form-input" placeholder="Your email" data-placeholder="emailPlaceholder" required>
-                </div>
-              </div>
-
-              <div class="form-row two-col">
-                <div class="form-group">
-                  <select name="project_type" class="form-input" required>
-                    <option value="" disabled selected data-key="selectTypePrompt">Project Type</option>
-                    <option value="Video Editing" data-key="optVideoEditing">Video Editing</option>
-                    <option value="Motion Graphics" data-key="optMotionGraphics">Motion Graphics</option>
-                    <option value="Logo Animation" data-key="optLogoAnimation">Logo Animation</option>
-                    <option value="Social Media Content" data-key="optSocialMedia">Social Media Content</option>
-                    <option value="Commercial / Advertisement" data-key="optCommercial">Commercial / Advertisement</option>
-                    <option value="Other" data-key="optOther">Other</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <input type="text" name="budget" class="form-input" placeholder="Your budget (e.g. $500)" data-placeholder="budgetPlaceholder" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <input type="text" name="deadline" class="form-input" placeholder="When do you need it?" data-placeholder="deadlinePlaceholder">
-              </div>
-
-              <div class="form-group">
-                <textarea name="message" class="form-input" placeholder="Tell me about your project..." data-placeholder="messagePlaceholder" required></textarea>
-              </div>
-
-              <div class="form-error-msg" id="formErrorMsg" data-key="formError">Something went wrong. Please try again or email me directly at bgusama65@gmail.com</div>
-
-              <button type="submit" class="submit-btn" id="submitBtn" data-key="submitBtn">START A PROJECT →</button>
-            </form>
-          </div>
-        </div>
-      </div>
-
-      <div class="contact-footer-extension animate-on-scroll">
-        <div class="final-cinematic-statement">
-          <h3 data-key="finalStatementTitle">HAVE AN IDEA WORTH SEEING?</h3>
-          <h2 data-key="finalStatementSub">LET'S TURN IT INTO MOTION.</h2>
-        </div>
-
-        <div class="minimal-info-row">
-          <span data-key="locationInfo">Based in Algeria · GMT+1</span>
-          <span class="dot-separator">•</span>
-          <span data-key="availabilityInfo">Available worldwide</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="footer-wrapper" id="about">
-      <div class="footer-container animate-on-scroll">
-        <div class="footer-top-row">
-          <h2 class="footer-headline">
-            Let’s craft something <span>extraordinary</span> together.
-          </h2>
-          <div class="footer-cta-box">
-            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;" data-key="footerCtaSub">Have a project in mind?</p>
-            <a href="mailto:bgusama65@gmail.com" class="footer-email-link">bgusama65@gmail.com ↗</a>
-          </div>
-        </div>
-
-        <div class="footer-grid">
-          <div class="footer-brand-col">
-            <img src="Logo.png" alt="OB EDITORR Logo" style="height: 32px; width: auto; object-fit: contain;">
-            <p data-key="footerBrandDesc">Transforming raw imagination into cinematic visual masterpieces through expert editing and motion design.</p>
-          </div>
-
-          <div class="footer-nav-col">
-            <h5 data-key="footerNavTitle">Navigation</h5>
-            <ul>
-              <li><a href="#home" data-key="navHome">Home</a></li>
-              <li><a href="#services" data-key="navServices">Services</a></li>
-              <li><a href="#work" data-key="navWork">Work</a></li>
-              <li><a href="#contact" data-key="contactPill">Contact</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-nav-col">
-            <h5 data-key="footerSocialTitle">Socials</h5>
-            <ul>
-              <li><a href="https://instagram.com/ob_editorr" target="_blank">Instagram ↗</a></li>
-              <li><a href="mailto:bgusama65@gmail.com" data-key="footerEmailLink">Direct Inquiry ↗</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-nav-col">
-            <h5 data-key="footerStudioTitle">Studio</h5>
-            <ul>
-              <li><a href="#home" data-key="navTop">Back to Top ↑</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-bottom-row">
-          <p data-key="footerRights">©2026 OB EDITORR. All rights reserved.</p>
-          <div class="footer-legal">
-            <a href="#privacy" data-key="footerPrivacy">Privacy Policy</a>
-            <a href="#terms" data-key="footerTerms">Terms of Service</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+  <!-- Fullscreen Video Popup Modal -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-content-wrapper">
+      <button class="close-modal-btn" id="closeModalBtn" data-key="closeBtn">✕ Close</button>
+      <video class="modal-video" id="modalVideoPlayer" controls playsinline></video>
+    </div>
   </div>
 
-  <!-- Interactive Scripts -->
-  <script>
-    const translations = {
-      en: {
-        hireMe: "Hire Me",
-        menuBtnText: "Menu",
-        navHome: "HOME",
-        navServices: "SERVICES",
-        navWork: "WORK",
-        navAbout: "ABOUT",
-        heroTitle1: "Be in touch with your",
-        heroTitle2: "IMAGINATION",
-        heroDesc: "Our work begins where imagination sparks: we shape ideas that don't exist yet and bring them to life.",
-        watchCraft: "Watch The Craft",
-        servicesPill: "Services",
-        servicesHeading: "What I Do",
-        card1Title: "Video Editing",
-        card1Desc: "Transform raw footage into cinematic masterpieces with seamless transitions, precision color grading, and dynamic storytelling tailored to your brand's voice.",
-        card2Title: "Motion Graphic",
-        card2Desc: "Elevate your digital presence with eye-catching animations, kinetic typography, and engaging visual effects that simplify complex ideas and captivate viewers.",
-        card3Title: "Logo Animation",
-        card3Desc: "Bring your static brand identity to life. We create custom, professional logo reveals that leave a memorable and lasting impression in just a few seconds.",
-        contactMeBtn: "CONTACT ME",
-        swipeHint: "Swipe to explore →",
-        workSwipeHint: "Swipe to explore →",
+  <!-- Success Popup -->
+  <div class="success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-box">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h3 id="successTitle" data-key="successTitle">Thank you!</h3>
+      <p data-key="successMsg">Thanks for contacting us. Your request has been received and I'll get back to you within 24 hours.</p>
+      <button type="button" class="success-close-btn" id="successCloseBtn" data-key="successClose">GOT IT</button>
+    </div>
+  </div>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section class="snap-section auto-height contact-wrapper cinematic-section" id="contact">
+    <div class="contact-bg-text" data-key="contactBgText">COLLABORATE</div>
+    
+    <div class="contact-container">
+      <div class="contact-info-col animate-on-scroll">
+        <div class="section-pill" style="width: fit-content; margin-bottom: 1.2rem;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"></circle></svg>
+          <span data-key="contactPill">CONTACT</span>
+        </div>
         
-        workPill: "Portfolio",
-        workHeading: "SELECTED <span>WORKS</span>",
-        workHeaderDesc: "A cinematic archive of high-end storytelling, precision editing, and visionary motion design.",
-        watchProjectCTA: "WATCH PROJECT →",
-        workAdsTitle: "Commercial Catalyst",
-        workAdsDesc: "Strategic, high-conversion commercial spots meticulously engineered to captivate audiences and elevate brand ROI.",
-        workAds2Title: "Commercial Suite II",
-        workAds2Desc: "Result-driven performance advertising blending striking visual aesthetics with persuasive narrative pacing.",
-        workChallengeTitle: "Viral Immersion",
-        workChallengeDesc: "High-retention editing crafted for viral momentum, marrying kinetic pacing with flawless audiovisual synchronization.",
-        workCutCodeTitle: "Code & Kinetic",
-        workCutCodeDesc: "Sleek, futuristic UI/UX animations and tech-forward visual sequences tailored for high-growth software brands.",
-        workCutCode2Title: "Digital Architecture",
-        workCutCode2Desc: "Advanced software visualization and sophisticated coding aesthetics brought to life through dynamic motion design.",
-        workDesigneeTitle: "Aesthetic Matrix",
-        workDesigneeDesc: "An avant-garde exploration of brand identity, typography, and artistic motion composition.",
-        workDhaliaTitle: "Project Dhalia",
-        workDhaliaDesc: "An upcoming cinematic masterpiece pushing the boundaries of moody storytelling and elite color grading.",
-        workGamingTitle: "Neon Nexus Gaming",
-        workGamingDesc: "High-octane, adrenaline-fueled intro sequences infused with explosive kinetic typography and immersive sound design.",
-        workHBTronicsTitle: "Precision Electronics",
-        workHBTronicsDesc: "High-end product cinematography and corporate visual branding highlighting sleek technological engineering.",
-        workResumeTitle: "Visionary CV",
-        workResumeDesc: "A disruptive, professionally crafted video resume redefining career presentation through cinematic mastery.",
-        workTouggourtTitle: "Oasis Chronicle",
-        workTouggourtDesc: "A breathtaking documentary-style visual odyssey capturing the rich cultural heritage and landscapes of Touggourt.",
-        comingSoon: "Coming Soon",
-        closeBtn: "✕ Close",
+        <h2 class="contact-heading" data-key="contactHeading">LET'S CREATE SOMETHING</h2>
+        <p class="contact-desc" data-key="contactDesc">
+          Have a project in mind? Let's bring it to life through motion.
+        </p>
 
-        contactBgText: "COLLABORATE",
-        contactPill: "CONTACT",
-        contactHeading: "LET'S CREATE SOMETHING",
-        contactDesc: "Have a project in mind? Let's bring it to life through motion.",
-        availabilityText: "AVAILABLE FOR NEW PROJECTS",
-        responseTime: "Usually responding within 24 hours",
-        cardEmailTitle: "Email",
-        cardInstaTitle: "Instagram",
-        cardShowreelTitle: "Showreel",
-        cardShowreelSub: "Watch 2026 reel",
-        
-        selectTypePrompt: "Project Type",
-        optVideoEditing: "Video Editing",
-        optMotionGraphics: "Motion Graphics",
-        optLogoAnimation: "Logo Animation",
-        optSocialMedia: "Social Media Content",
-        optCommercial: "Commercial / Advertisement",
-        optOther: "Other",
-        budgetPlaceholder: "Your budget (e.g. $500)",
-        deadlinePlaceholder: "When do you need it?",
-        namePlaceholder: "Your name",
-        emailPlaceholder: "Your email",
-        messagePlaceholder: "Tell me about your project...",
-        submitBtn: "START A PROJECT →",
-        sendingBtn: "SENDING...",
-        formError: "Something went wrong. Please try again or email me directly at bgusama65@gmail.com",
-        successTitle: "Thank you!",
-        successMsg: "Thanks for contacting us. Your request has been received and I'll get back to you within 24 hours.",
-        successClose: "GOT IT",
+        <div class="availability-indicator">
+          <span class="pulse-dot"></span>
+          <span data-key="availabilityText">AVAILABLE FOR NEW PROJECTS</span>
+        </div>
+        <p class="response-time" data-key="responseTime">Usually responding within 24 hours</p>
 
-        finalStatementTitle: "HAVE AN IDEA WORTH SEEING?",
-        finalStatementSub: "LET'S TURN IT INTO MOTION.",
-        locationInfo: "Based in Algeria · GMT+1",
-        availabilityInfo: "Available worldwide",
-        
-        footerCtaSub: "Have a project in mind?",
-        footerBrandDesc: "Transforming raw imagination into cinematic visual masterpieces through expert editing and motion design.",
-        footerNavTitle: "Navigation",
-        footerSocialTitle: "Socials",
-        footerStudioTitle: "Studio",
-        footerEmailLink: "Direct Inquiry ↗",
-        navTop: "Back to Top ↑",
-        footerRights: "©2026 OB EDITORR. All rights reserved.",
-        footerPrivacy: "Privacy Policy",
-        footerTerms: "Terms of Service"
-      },
-      ar: {
-        hireMe: "وظفني",
-        menuBtnText: "القائمة",
-        navHome: "الرئيسية",
-        navServices: "الخدمات",
-        navWork: "أعمالنا",
-        navAbout: "من نحن",
-        heroTitle1: "كن على اتصال مع",
-        heroTitle2: "خيالك",
-        heroDesc: "عملنا يبدأ من حيث يشتعل الخيال: نصنع الأفكار التي لم تكن موجودة بعد ونبث فيها الحياة.",
-        watchCraft: "شاهد الحرفة",
-        servicesPill: "الخدمات",
-        servicesHeading: "ما أقدمه",
-        card1Title: "مونتاج الفيديو",
-        card1Desc: "حول لقطاتك الخام إلى تحف سينمائية مع انتقالات سلسة، وتصحيح دقيق للألوان، وسرد قصصي ديناميكي مصمم خصيصاً لصوت علامتك التجارية.",
-        card2Title: "موشن جرافيك",
-        card2Desc: "ارفع مستوى حضورك الرقمي من خلال رسوم متحركة جذابة، ونصوص حركية، ومؤثرات بصرية تفاعلية تبسط الأفكار المعقدة وتأسر المشاهدين.",
-        card3Title: "تحريك الشعارات",
-        card3Desc: "أحيِ هوية علامتك التجارية الثابتة. نحن نصمم شعارات متحركة مخصصة واحترافية تترك انطباعاً لا يُنسى في ثوانٍ معدودة.",
-        contactMeBtn: "تواصل معي",
-        swipeHint: "اسحب للاستكشاف ←",
-        workSwipeHint: "اسحب للاستكشاف ←",
-        
-        workPill: "معرض الأعمال",
-        workHeading: "أعمال مختارة",
-        workHeaderDesc: "مجموعة سينمائية مختارة من السرد البصري الراقي، المونتاج الدقيق، والتصميم الحركي الرؤيوي.",
-        watchProjectCTA: "شاهد المشروع ←",
-        workAdsTitle: "محفز العلامات التجارية",
-        workAdsDesc: "إعلانات تجارية استراتيجية وعالية التحويل مصممة بدقة لجذب الانتباه وتعظيم العائد على الاستثمار.",
-        workAds2Title: "الحملات التجارية II",
-        workAds2Desc: "إعلانات أداء ترتكز على نتائج ملموسة، تدمج بين الجماليات البصرية المذهلة وإيقاع السرد المقنع.",
-        workChallengeTitle: "الاندماج الفيروسي",
-        workChallengeDesc: "مونتاج عالي الاحتفاظ مصمم للانتشار السريع، يزاوج بين الإيقاع الحركي والتزامن الصوتي البصري الفائق.",
-        workCutCodeTitle: "الرمز والحركة",
-        workCutCodeDesc: "رسوم متحركة أنيقة ومستقبلية لواجهات المستخدم، مصممة خصيصًا لشركات البرمجيات سريعة النمو.",
-        workCutCode2Title: "الهندسة الرقمية",
-        workCutCode2Desc: "تصور متتقدم للبرمجيات وعمارة تكنولوجية حديثة تنبض بالحياة عبر التصميم الحركي الديناميكي.",
-        workDesigneeTitle: "المصفوفة الجمالية",
-        workDesigneeDesc: "استعراض طليعي لهوية العلامة التجارية، الطباعة البصرية، والتكوين الحركي الفني.",
-        workDhaliaTitle: "مشروع داليا",
-        workDhaliaDesc: "عمل سينمائي مرتقب يتجاوز حدود السرد القصصي الدرامي وتصحيح الألوان النخبة.",
-        workGamingTitle: "نيون نكسس للألعاب",
-        workGamingDesc: "مقدمات صاخبة وعالية الأدرينالين، مدعومة بتايبوغرافي حركي انفجاري وتصميم صوتي غامر.",
-        workHBTronicsTitle: "الهندسة الإلكترونية الدقيقة",
-        workHBTronicsDesc: "سينما منتجات راقية وبراندينج مؤسسي يبرز دقة الهندسة التكنولوجية الحديثة.",
-        workResumeTitle: "السيرة الذاتية الرؤيوية",
-        workResumeDesc: "سيرة ذاتية مرئية جريئة ومصنوعة باحترافية، تعيد تعريف العرض المهني عبر الإتقان السينمائي.",
-        workTouggourtTitle: "أوديسة واحة تقرت",
-        workTouggourtDesc: "رحلة بصرية وثائقية آسرة تستكشف التراث الثقافي الغني والمناظر الساحرة لمدينة تقرت.",
-        comingSoon: "قريباً",
-        closeBtn: "✕ إغلاق",
+        <div class="contact-cards-group">
+          <a href="mailto:bgusama65@gmail.com" class="info-card">
+            <div class="info-card-left">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="info-text">
+                <h4 data-key="cardEmailTitle">Email</h4>
+                <p>bgusama65@gmail.com</p>
+              </div>
+            </div>
+            <span class="card-arrow">↗</span>
+          </a>
 
-        contactBgText: "تعاون",
-        contactPill: "اتصل بنا",
-        contactHeading: "لنصنع شيئاً مميزاً",
-        contactDesc: "هل لديك مشروع في ذهنك؟ دعنا نحييه من خلال الحركة البصرية.",
-        availabilityText: "متاح للمشاريع الجديدة",
-        responseTime: "عادةً ما يتم الرد خلال 24 ساعة",
-        cardEmailTitle: "البريد الإلكتروني",
-        cardInstaTitle: "إنستغرام",
-        cardShowreelTitle: "ريل الأعمال",
-        cardShowreelSub: "شاهد ريل 2026",
-        
-        selectTypePrompt: "نوع المشروع",
-        optVideoEditing: "مونتاج الفيديو",
-        optMotionGraphics: "موشن جرافيك",
-        optLogoAnimation: "تحريك الشعارات",
-        optSocialMedia: "محتوى وسائل التواصل",
-        optCommercial: "إعلان تجاري",
-        optOther: "أخرى",
-        budgetPlaceholder: "ميزانيتك (مثال: 500$)",
-        deadlinePlaceholder: "متى تحتاج التسليم؟",
-        namePlaceholder: "اسمك",
-        emailPlaceholder: "بريدك الإلكتروني",
-        messagePlaceholder: "أخبرني عن مشروعك...",
-        submitBtn: "ابدأ مشروعاً ←",
-        sendingBtn: "جارٍ الإرسال...",
-        formError: "حدث خطأ ما. يرجى المحاولة مرة أخرى أو مراسلتي مباشرة على bgusama65@gmail.com",
-        successTitle: "شكراً لك!",
-        successMsg: "شكراً لتواصلك معنا. تم استلام طلبك وسأرد عليك خلال 24 ساعة.",
-        successClose: "حسناً",
+          <a href="https://instagram.com/ob_editorr" target="_blank" class="info-card">
+            <div class="info-card-left">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              </div>
+              <div class="info-text">
+                <h4 data-key="cardInstaTitle">Instagram</h4>
+                <p>@ob_editorr</p>
+              </div>
+            </div>
+            <span class="card-arrow">↗</span>
+          </a>
 
-        finalStatementTitle: "هل لديك فكرة تستحق المشاهدة؟",
-        finalStatementSub: "دعنا نحولها إلى حركات نابضة.",
-        locationInfo: "مقرنا في الجزائر · GMT+1",
-        availabilityInfo: "متاح في جميع أنحاء العالم",
+          <a href="#work" class="info-card">
+            <div class="info-card-left">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+              <div class="info-text">
+                <h4 data-key="cardShowreelTitle">Showreel</h4>
+                <p data-key="cardShowreelSub">Watch Now !!</p>
+              </div>
+            </div>
+            <span class="card-arrow">▶</span>
+          </a>
+        </div>
+      </div>
 
-        footerCtaSub: "هل لديك مشروع في ذهنك؟",
-        footerBrandDesc: "تحويل الخيال الخام إلى تحف بصرية سينمائية من خلال المونتاج الاحترافي والتصميم الحركي.",
-        footerNavTitle: "التنقل",
-        footerSocialTitle: "الشبكات",
-        footerStudioTitle: "الاستوديو",
-        footerEmailLink: "استفسار مباشر ↗",
-        navTop: "العودة للأعلى ↑",
-        footerRights: "©2026 OB EDITORR. جميع الحقوق محفوظة.",
-        footerPrivacy: "سياسة الخصوصية",
-        footerTerms: "شروط الخدمة"
-      }
-    };
-
-    let currentLang = 'en';
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'ar' : 'en';
-      const htmlEl = document.documentElement;
-      const btn = document.getElementById('langToggleBtn');
-
-      htmlEl.setAttribute('lang', currentLang);
-      htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-      btn.textContent = currentLang === 'en' ? 'العربية' : 'English';
-
-      document.querySelectorAll('[data-key]').forEach(el => {
-        const key = el.getAttribute('data-key');
-        if (translations[currentLang][key]) {
-          el.innerHTML = translations[currentLang][key];
-        }
-      });
-
-      document.querySelectorAll('[data-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-placeholder');
-        if (translations[currentLang][key]) {
-          el.placeholder = translations[currentLang][key];
-        }
-      });
-    }
-
-    function toggleMobileNav() {
-      const navBar = document.getElementById('glassNavBar');
-      navBar.classList.toggle('mobile-open');
-    }
-
-    function closeMobileNav() {
-      const navBar = document.getElementById('glassNavBar');
-      navBar.classList.remove('mobile-open');
-    }
-
-    function scrollServices(direction) {
-      const grid = document.getElementById('servicesGrid');
-      const card = grid.querySelector('.service-card');
-      if (!card) return;
-      const scrollAmount = card.offsetWidth + 16;
-      const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
-      
-      let targetScroll = grid.scrollLeft + (direction === 'left' ? -scrollAmount : scrollAmount);
-      if (isRtl) {
-        targetScroll = grid.scrollLeft - (direction === 'left' ? -scrollAmount : scrollAmount);
-      }
-      grid.scrollTo({ left: targetScroll, behavior: 'smooth' });
-    }
-
-    /* ========================================================
-       CINEMATIC SECTION SCROLL CONTROLLER
-       Excludes Work Section from sticky pinning/scale lock
-       ======================================================== */
-    class CinematicScrollEngine {
-      constructor() {
-        this.sections = Array.from(document.querySelectorAll('.snap-section'));
-        this.excludedSections = [document.getElementById('work')];
-        this.cinematicSections = Array.from(document.querySelectorAll('.cinematic-section'));
-        this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
-        this.init();
-      }
-
-      init() {
-        if (this.prefersReducedMotion) return;
-        window.addEventListener('scroll', () => this.onScroll(), { passive: true });
-        window.addEventListener('resize', () => this.onScroll(), { passive: true });
-        this.onScroll();
-      }
-
-      onScroll() {
-        if (window.innerWidth < 1024) {
-          this.resetStyles();
-          return;
-        }
-
-        const viewHeight = window.innerHeight;
-
-        this.cinematicSections.forEach((section) => {
-          const rect = section.getBoundingClientRect();
-          const nextSection = section.nextElementSibling;
-
-          if (nextSection) {
-            const nextRect = nextSection.getBoundingClientRect();
+      <div class="contact-form-col animate-on-scroll delay-2">
+        <div class="glass-form-container">
+          <form id="contactForm" action="https://formsubmit.co/bgusama65@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New Project Inquiry from OB EDITORR Website!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             
-            // Calculate entry progress of next section over current section
-            if (nextRect.top <= viewHeight && nextRect.top >= 0) {
-              const progress = (viewHeight - nextRect.top) / viewHeight;
-              
-              // Apply dynamic scaling, dimming & blur to the underlying pinned section
-              const scale = 1 - (0.03 * progress);
-              const opacity = 1 - (0.15 * progress);
-              
-              section.style.transform = `scale(${scale})`;
-              section.style.opacity = opacity;
-              section.style.transformOrigin = 'center center';
-            } else if (nextRect.top < 0) {
-              section.style.opacity = 0.85;
-              section.style.transform = 'scale(0.97)';
-            } else {
-              section.style.opacity = 1;
-              section.style.transform = 'scale(1)';
-            }
-          }
-        });
-      }
+            <div class="form-row two-col">
+              <div class="form-group">
+                <input type="text" name="name" class="form-input" placeholder="Your name" data-placeholder="namePlaceholder" required>
+              </div>
+              <div class="form-group">
+                <input type="email" name="email" class="form-input" placeholder="Your email" data-placeholder="emailPlaceholder" required>
+              </div>
+            </div>
 
-      resetStyles() {
-        this.cinematicSections.forEach(section => {
-          section.style.transform = '';
-          section.style.opacity = '';
-        });
-      }
+            <div class="form-row two-col">
+              <div class="form-group">
+                <select name="project_type" class="form-input" required>
+                  <option value="" disabled selected data-key="selectTypePrompt">Project Type</option>
+                  <option value="Video Editing" data-key="optVideoEditing">Video Editing</option>
+                  <option value="Motion Graphics" data-key="optMotionGraphics">Motion Graphics</option>
+                  <option value="Logo Animation" data-key="optLogoAnimation">Logo Animation</option>
+                  <option value="Social Media Content" data-key="optSocialMedia">Social Media Content</option>
+                  <option value="Commercial / Advertisement" data-key="optCommercial">Commercial / Advertisement</option>
+                  <option value="Other" data-key="optOther">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <input type="text" name="budget" class="form-input" placeholder="Your budget (e.g. $500)" data-placeholder="budgetPlaceholder" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="text" name="deadline" class="form-input" placeholder="When do you need it?" data-placeholder="deadlinePlaceholder">
+            </div>
+
+            <div class="form-group">
+              <textarea name="message" class="form-input" placeholder="Tell me about your project..." data-placeholder="messagePlaceholder" required></textarea>
+            </div>
+
+            <div class="form-error-msg" id="formErrorMsg" data-key="formError">Something went wrong. Please try again or email me directly at bgusama65@gmail.com</div>
+
+            <button type="submit" class="submit-btn" id="submitBtn" data-key="submitBtn">START A PROJECT →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-footer-extension animate-on-scroll">
+      <div class="final-cinematic-statement">
+        <h3 data-key="finalStatementTitle">HAVE AN IDEA WORTH SEEING?</h3>
+        <h2 data-key="finalStatementSub">LET'S TURN IT INTO MOTION.</h2>
+      </div>
+
+      <div class="minimal-info-row">
+        <span data-key="locationInfo">Based in Algeria · GMT+1</span>
+        <span class="dot-separator">•</span>
+        <span data-key="availabilityInfo">Available worldwide</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-wrapper" id="footer">
+    <div class="footer-container animate-on-scroll">
+      <div class="footer-top-row">
+        <h2 class="footer-headline">
+          Let’s craft something <span>extraordinary</span> together.
+        </h2>
+        <div class="footer-cta-box">
+          <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;" data-key="footerCtaSub">Have a project in mind?</p>
+          <a href="mailto:bgusama65@gmail.com" class="footer-email-link">bgusama65@gmail.com ↗</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <img src="Logo.png" alt="OB EDITORR Logo" style="height: 32px; width: auto; object-fit: contain;">
+          <p data-key="footerBrandDesc">Transforming raw imagination into cinematic visual masterpieces through expert editing and motion design.</p>
+        </div>
+
+        <div class="footer-nav-col">
+          <h5 data-key="footerNavTitle">Navigation</h5>
+          <ul>
+            <li><a href="#home" data-key="navHome">Home</a></li>
+            <li><a href="#services" data-key="navServices">Services</a></li>
+            <li><a href="#work" data-key="navWork">Work</a></li>
+            <li><a href="#contact" data-key="contactPill">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h5 data-key="footerSocialTitle">Socials</h5>
+          <ul>
+            <li><a href="https://instagram.com/ob_editorr" target="_blank">Instagram ↗</a></li>
+            <li><a href="mailto:bgusama65@gmail.com" data-key="footerEmailLink">Direct Inquiry ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h5 data-key="footerStudioTitle">Studio</h5>
+          <ul>
+            <li><a href="#home" data-key="navTop">Back to Top ↑</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p data-key="footerRights">©2026 OB EDITORR. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#privacy" data-key="footerPrivacy">Privacy Policy</a>
+          <a href="#terms" data-key="footerTerms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Interactive Scripts -->
+<script>
+  const translations = {
+    en: {
+      hireMe: "Hire Me",
+      letsTalk: "Start a Project",
+      primaryNav: "Primary navigation",
+      menuLabel: "Toggle navigation menu",
+      navPortfolio: "PORTFOLIO",
+      menuBtnText: "Menu",
+      navHome: "HOME",
+      navServices: "SERVICES",
+      navWork: "WORK",
+      navAbout: "ABOUT",
+      heroEyebrow: "INDEPENDENT VIDEO EDITOR · MOTION DESIGNER",
+      heroCraft: "EDITING · MOTION · COLOR",
+      heroReach: "REMOTE WORLDWIDE",
+      heroSignatureLabel: "Editing, motion design, and worldwide collaboration",
+      heroTitle1: "Visual Stories.",
+      heroTitle2: "Crafted to Inspire.",
+      heroDesc: "I transform raw footage into cinematic experiences through creative editing, motion graphics, and visual storytelling.",
+      watchCraft: "Explore My Work",
+      galleryNote: "Every cut has a rhythm. Every frame has a feeling.",
+      servicesPill: "Services",
+      servicesHeading: "What I Do",
+      card1Title: "Video Editing",
+      card1Desc: "Transform raw footage into cinematic masterpieces with seamless transitions, precision color grading, and dynamic storytelling tailored to your brand's voice.",
+      card2Title: "Motion Graphic",
+      card2Desc: "Elevate your digital presence with eye-catching animations, kinetic typography, and engaging visual effects that simplify complex ideas and captivate viewers.",
+      card3Title: "Logo Animation",
+      card3Desc: "Bring your static brand identity to life. We create custom, professional logo reveals that leave a memorable and lasting impression in just a few seconds.",
+      contactMeBtn: "CONTACT ME",
+      swipeHint: "Swipe to explore →",
+      workSwipeHint: "Swipe to explore →",
+      workPill: "Portfolio",
+      workHeading: "SELECTED <span>WORKS</span>",
+      aboutSectionLabel: "ABOUT / 001",
+      aboutImageAlt: "A large monitor displaying a multitrack video edit in a dimly lit studio.",
+      aboutTitle: "Behind every frame, there’s a story.",
+      aboutIntro: "I’m the creative mind behind OB EDITORR, a video editing and motion design brand focused on transforming raw footage into meaningful visual experiences.",
+      aboutParagraph1: "I combine creative storytelling, precise editing, and motion design to create content that captures attention, communicates ideas, and leaves a lasting impression.",
+      aboutParagraph2: "From cinematic edits and engaging short-form content to motion graphics and visual identities, my approach is built around one belief: every detail matters.",
+      workHeaderDesc: "A cinematic archive of high-end storytelling, precision editing, and visionary motion design.",
+      watchProjectCTA: "WATCH PROJECT →",
+      workAdsTitle: "Commercial Catalyst",
+      workAdsDesc: "Strategic, high-conversion commercial spots meticulously engineered to captivate audiences and elevate brand ROI.",
+      workAds2Title: "Commercial Suite II",
+      workAds2Desc: "Result-driven performance advertising blending striking visual aesthetics with persuasive narrative pacing.",
+      workChallengeTitle: "Viral Immersion",
+      workChallengeDesc: "High-retention editing crafted for viral momentum, marrying kinetic pacing with flawless audiovisual synchronization.",
+      workCutCodeTitle: "Code & Kinetic",
+      workCutCodeDesc: "Sleek, futuristic UI/UX animations and tech-forward visual sequences tailored for high-growth software brands.",
+      workCutCode2Title: "Digital Architecture",
+      workCutCode2Desc: "Advanced software visualization and sophisticated coding aesthetics brought to life through dynamic motion design.",
+      workDesigneeTitle: "Aesthetic Matrix",
+      workDesigneeDesc: "An avant-garde exploration of brand identity, typography, and artistic motion composition.",
+      workDhaliaTitle: "Project Dhalia",
+      workDhaliaDesc: "An upcoming cinematic masterpiece pushing the boundaries of moody storytelling and elite color grading.",
+      workGamingTitle: "Neon Nexus Gaming",
+      workGamingDesc: "High-octane, adrenaline-fueled intro sequences infused with explosive kinetic typography and immersive sound design.",
+      workHBTronicsTitle: "Precision Electronics",
+      workHBTronicsDesc: "High-end product cinematography and corporate visual branding highlighting sleek technological engineering.",
+      workResumeTitle: "Visionary CV",
+      workResumeDesc: "A disruptive, professionally crafted video resume redefining career presentation through cinematic mastery.",
+      workTouggourtTitle: "Oasis Chronicle",
+      workTouggourtDesc: "A breathtaking documentary-style visual odyssey capturing the rich cultural heritage and landscapes of Touggourt.",
+      comingSoon: "Coming Soon",
+      closeBtn: "✕ Close",
+      contactBgText: "COLLABORATE",
+      contactPill: "CONTACT",
+      contactHeading: "LET'S CREATE SOMETHING",
+      contactDesc: "Have a project in mind? Let's bring it to life through motion.",
+      availabilityText: "AVAILABLE FOR NEW PROJECTS",
+      responseTime: "Usually responding within 24 hours",
+      cardEmailTitle: "Email",
+      cardInstaTitle: "Instagram",
+      cardShowreelTitle: "Showreel",
+      cardShowreelSub: "Watch 2026 reel",
+      selectTypePrompt: "Project Type",
+      optVideoEditing: "Video Editing",
+      optMotionGraphics: "Motion Graphics",
+      optLogoAnimation: "Logo Animation",
+      optSocialMedia: "Social Media Content",
+      optCommercial: "Commercial / Advertisement",
+      optOther: "Other",
+      budgetPlaceholder: "Your budget (e.g. $500)",
+      deadlinePlaceholder: "When do you need it?",
+      namePlaceholder: "Your name",
+      emailPlaceholder: "Your email",
+      messagePlaceholder: "Tell me about your project...",
+      submitBtn: "START A PROJECT →",
+      sendingBtn: "SENDING...",
+      formError: "Something went wrong. Please try again or email me directly at bgusama65@gmail.com",
+      successTitle: "Thank you!",
+      successMsg: "Thanks for contacting us. Your request has been received and I'll get back to you within 24 hours.",
+      successClose: "GOT IT",
+      finalStatementTitle: "HAVE AN IDEA WORTH SEEING?",
+      finalStatementSub: "LET'S TURN IT INTO MOTION.",
+      locationInfo: "Based in Algeria · GMT+1",
+      availabilityInfo: "Available worldwide",
+      footerCtaSub: "Have a project in mind?",
+      footerBrandDesc: "Transforming raw imagination into cinematic visual masterpieces through expert editing and motion design.",
+      footerNavTitle: "Navigation",
+      footerSocialTitle: "Socials",
+      footerStudioTitle: "Studio",
+      footerEmailLink: "Direct Inquiry ↗",
+      navTop: "Back to Top ↑",
+      footerRights: "©2026 OB EDITORR. All rights reserved.",
+      footerPrivacy: "Privacy Policy",
+      footerTerms: "Terms of Service"
+    },
+    ar: {
+      hireMe: "وظفني",
+      letsTalk: "ابدأ مشروعاً",
+      primaryNav: "التنقل الرئيسي",
+      menuLabel: "فتح أو إغلاق قائمة التنقل",
+      navPortfolio: "أعمال مختارة",
+      menuBtnText: "القائمة",
+      navHome: "الرئيسية",
+      navServices: "الخدمات",
+      navWork: "أعمالنا",
+      navAbout: "من نحن",
+      heroEyebrow: "محرر فيديو مستقل · مصمم موشن",
+      heroCraft: "مونتاج · موشن · ألوان",
+      heroReach: "تعاون عن بُعد حول العالم",
+      heroSignatureLabel: "المونتاج والموشن والألوان والتعاون حول العالم",
+      heroTitle1: "حكايات بصرية.",
+      heroTitle2: "تُلهم وتبقى.",
+      heroDesc: "أحوّل اللقطات الخام إلى تجارب سينمائية عبر المونتاج الإبداعي والموشن جرافيك والسرد البصري.",
+      watchCraft: "استكشف أعمالي",
+      galleryNote: "لكل لقطة إيقاع، ولكل إطار إحساس.",
+      servicesPill: "الخدمات",
+      servicesHeading: "ما أقدمه",
+      card1Title: "مونتاج الفيديو",
+      card1Desc: "حول لقطاتك الخام إلى تحف سينمائية مع انتقالات سلسة، وتصحيح دقيق للألوان، وسرد قصصي ديناميكي مصمم خصيصاً لصوت علامتك التجارية.",
+      card2Title: "موشن جرافيك",
+      card2Desc: "ارفع مستوى حضورك الرقمي من خلال رسوم متحركة جذابة، ونصوص حركية، ومؤثرات بصرية تفاعلية تبسط الأفكار المعقدة وتأسر المشاهدين.",
+      card3Title: "تحريك الشعارات",
+      card3Desc: "أحيِ هوية علامتك التجارية الثابتة. نحن نصمم شعارات متحركة مخصصة واحترافية تترك انطباعاً لا يُنسى في ثوانٍ معدودة.",
+      contactMeBtn: "تواصل معي",
+      swipeHint: "اسحب للاستكشاف ←",
+      workSwipeHint: "اسحب للاستكشاف ←",
+      workPill: "معرض الأعمال",
+      workHeading: "أعمال مختارة",
+      aboutSectionLabel: "نبذة / 001",
+      aboutImageAlt: "شاشة كبيرة تعرض مسارات مونتاج متعددة في استوديو خافت الإضاءة.",
+      aboutTitle: "وراء كل إطار حكاية.",
+      aboutIntro: "أنا المبدع وراء OB EDITORR، علامة متخصصة في مونتاج الفيديو والتصميم الحركي، تهدف إلى تحويل اللقطات الخام إلى تجارب بصرية ذات معنى.",
+      aboutParagraph1: "أمزج السرد الإبداعي والمونتاج الدقيق والتصميم الحركي لإنتاج محتوى يجذب الانتباه، ويوصل الأفكار، ويترك أثراً.",
+      aboutParagraph2: "من المونتاج السينمائي والمحتوى القصير الجذاب إلى الرسوم المتحركة والهويات البصرية، أعمل انطلاقاً من قناعة واحدة: كل تفصيل مهم.",
+      workHeaderDesc: "مجموعة سينمائية مختارة من السرد البصري الراقي، المونتاج الدقيق، والتصميم الحركي الرؤيوي.",
+      watchProjectCTA: "شاهد المشروع ←",
+      workAdsTitle: "محفز العلامات التجارية",
+      workAdsDesc: "إعلانات تجارية استراتيجية وعالية التحويل مصممة بدقة لجذب الانتباه وتعظيم العائد على الاستثمار.",
+      workAds2Title: "الحملات التجارية II",
+      workAds2Desc: "إعلانات أداء ترتكز على نتائج ملموسة، تدمج بين الجماليات البصرية المذهلة وإيقاع السرد المقنع.",
+      workChallengeTitle: "الاندماج الفيروسي",
+      workChallengeDesc: "مونتاج عالي الاحتفاظ مصمم للانتشار السريع، يزاوج بين الإيقاع الحركي والتزامن الصوتي البصري الفائق.",
+      workCutCodeTitle: "الرمز والحركة",
+      workCutCodeDesc: "رسوم متحركة أنيقة ومستقبلية لواجهات المستخدم، مصممة خصيصًا لشركات البرمجيات سريعة النمو.",
+      workCutCode2Title: "الهندسة الرقمية",
+      workCutCode2Desc: "تصور متتقدم للبرمجيات وعمارة تكنولوجية حديثة تنبض بالحياة عبر التصميم الحركي الديناميكي.",
+      workDesigneeTitle: "المصفوفة الجمالية",
+      workDesigneeDesc: "استعراض طليعي لهوية العلامة التجارية، الطباعة البصرية، والتكوين الحركي الفني.",
+      workDhaliaTitle: "مشروع داليا",
+      workDhaliaDesc: "عمل سينمائي مرتقب يتجاوز حدود السرد القصصي الدرامي وتصحيح الألوان النخبة.",
+      workGamingTitle: "نيون نكسس للألعاب",
+      workGamingDesc: "مقدمات صاخبة وعالية الأدرينالين، مدعومة بتايبوغرافي حركي انفجاري وتصميم صوتي غامر.",
+      workHBTronicsTitle: "الهندسة الإلكترونية الدقيقة",
+      workHBTronicsDesc: "سينما منتجات راقية وبراندينج مؤسسي يبرز دقة الهندسة التكنولوجية الحديثة.",
+      workResumeTitle: "السيرة الذاتية الرؤيوية",
+      workResumeDesc: "سيرة ذاتية مرئية جريئة ومصنوعة باحترافية، تعيد تعريف العرض المهني عبر الإتقان السينمائي.",
+      workTouggourtTitle: "أوديسة واحة تقرت",
+      workTouggourtDesc: "رحلة بصرية وثائقية آسرة تستكشف التراث الثقافي الغني والمناظر الساحرة لمدينة تقرت.",
+      comingSoon: "قريباً",
+      closeBtn: "✕ إغلاق",
+      contactBgText: "تعاون",
+      contactPill: "اتصل بنا",
+      contactHeading: "لنصنع شيئاً مميزاً",
+      contactDesc: "هل لديك مشروع في ذهنك؟ دعنا نحييه من خلال الحركة البصرية.",
+      availabilityText: "متاح للمشاريع الجديدة",
+      responseTime: "عادةً ما يتم الرد خلال 24 ساعة",
+      cardEmailTitle: "البريد الإلكتروني",
+      cardInstaTitle: "إنستغرام",
+      cardShowreelTitle: "ريل الأعمال",
+      cardShowreelSub: "شاهد ريل 2026",
+      selectTypePrompt: "نوع المشروع",
+      optVideoEditing: "مونتاج الفيديو",
+      optMotionGraphics: "موشن جرافيك",
+      optLogoAnimation: "تحريك الشعارات",
+      optSocialMedia: "محتوى وسائل التواصل",
+      optCommercial: "إعلان تجاري",
+      optOther: "أخرى",
+      budgetPlaceholder: "ميزانيتك (مثال: 500$)",
+      deadlinePlaceholder: "متى تحتاج التسليم؟",
+      namePlaceholder: "اسمك",
+      emailPlaceholder: "بريدك الإلكتروني",
+      messagePlaceholder: "أخبرني عن مشروعك...",
+      submitBtn: "ابدأ مشروعاً ←",
+      sendingBtn: "جارٍ الإرسال...",
+      formError: "حدث خطأ ما. يرجى المحاولة مرة أخرى أو مراسلتي مباشرة على bgusama65@gmail.com",
+      successTitle: "شكراً لك!",
+      successMsg: "شكراً لتواصلك معنا. تم استلام طلبك وسأرد عليك خلال 24 ساعة.",
+      successClose: "حسناً",
+      finalStatementTitle: "هل لديك فكرة تستحق المشاهدة؟",
+      finalStatementSub: "دعنا نحولها إلى حركات نابضة.",
+      locationInfo: "مقرنا في الجزائر · GMT+1",
+      availabilityInfo: "متاح في جميع أنحاء العالم",
+      footerCtaSub: "هل لديك مشروع في ذهنك؟",
+      footerBrandDesc: "تحويل الخيال الخام إلى تحف بصرية سينمائية من خلال المونتاج الاحترافي والتصميم الحركي.",
+      footerNavTitle: "التنقل",
+      footerSocialTitle: "الشبكات",
+      footerStudioTitle: "الاستوديو",
+      footerEmailLink: "استفسار مباشر ↗",
+      navTop: "العودة للأعلى ↑",
+      footerRights: "©2026 OB EDITORR. جميع الحقوق محفوظة.",
+      footerPrivacy: "سياسة الخصوصية",
+      footerTerms: "شروط الخدمة"
     }
+  };
 
-    /* Video Hover Preview and Fullscreen Modal Behavior */
-    document.addEventListener('DOMContentLoaded', () => {
-      new CinematicScrollEngine();
+  let currentLang = 'en';
 
-      const modal = document.getElementById('videoModal');
-      const modalVideo = document.getElementById('modalVideoPlayer');
-      const closeModalBtn = document.getElementById('closeModalBtn');
-      const workCards = document.querySelectorAll('.work-card');
+  function toggleLanguage() {
+    currentLang = currentLang === 'en' ? 'ar' : 'en';
+    const htmlEl = document.documentElement;
+    document.querySelectorAll('[data-aria-key]').forEach(el => {
+      const key = el.getAttribute('data-aria-key');
+      if (translations[currentLang][key]) el.setAttribute('aria-label', translations[currentLang][key]);
+    });
+    const btn = document.getElementById('langToggleBtn');
 
-      workCards.forEach(card => {
-        const video = card.querySelector('video');
+    htmlEl.setAttribute('lang', currentLang);
+    htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+    btn.textContent = currentLang === 'en' ? 'العربية' : 'English';
 
-        // Play/Pause on hover (Desktop)
-        card.addEventListener('mouseenter', () => {
-          if (video && window.innerWidth >= 1024) {
-            video.play().catch(() => {});
-          }
-        });
+    document.querySelectorAll('[data-key]').forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (translations[currentLang][key]) {
+        el.innerHTML = translations[currentLang][key];
+      }
+    });
 
-        card.addEventListener('mouseleave', () => {
-          if (video && window.innerWidth >= 1024) {
-            video.pause();
-            video.currentTime = 0;
-          }
-        });
+    document.querySelectorAll('[data-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-placeholder');
+      if (translations[currentLang][key]) {
+        el.placeholder = translations[currentLang][key];
+      }
+    });
+  }
 
-        // Fullscreen Modal trigger
-        card.addEventListener('click', () => {
-          if (video) {
-            modalVideo.src = video.getAttribute('src');
-            modal.classList.add('active');
-            modalVideo.play().catch(() => {});
-          }
-        });
-      });
+  function setMobileNav(open, returnFocus = false) {
+    const navBar = document.getElementById('glassNavBar');
+    const toggle = document.getElementById('navToggleBtn');
+    const mobile = window.matchMedia('(max-width: 980px)').matches;
+    navBar.classList.toggle('mobile-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.classList.toggle('mobile-nav-open', open && mobile);
+    if (open && mobile) {
+      requestAnimationFrame(() => navBar.querySelector('a')?.focus({ preventScroll: true }));
+    } else if (returnFocus) {
+      toggle.focus({ preventScroll: true });
+    }
+  }
 
-      /* ---------- Contact form: AJAX submit + success popup ---------- */
-      const contactForm = document.getElementById('contactForm');
-      const submitBtn = document.getElementById('submitBtn');
-      const formErrorMsg = document.getElementById('formErrorMsg');
-      const successModal = document.getElementById('successModal');
-      const successCloseBtn = document.getElementById('successCloseBtn');
+  function toggleMobileNav() {
+    const navBar = document.getElementById('glassNavBar');
+    setMobileNav(!navBar.classList.contains('mobile-open'));
+  }
 
-      function closeSuccessModal() { successModal.classList.remove('active'); }
-      successCloseBtn.addEventListener('click', closeSuccessModal);
-      successModal.addEventListener('click', (e) => { if (e.target === successModal) closeSuccessModal(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSuccessModal(); });
+  function closeMobileNav(returnFocus = false) {
+    setMobileNav(false, returnFocus);
+  }
 
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        formErrorMsg.classList.remove('show');
-        submitBtn.disabled = true;
-        submitBtn.textContent = translations[currentLang].sendingBtn;
+  function scrollServices(direction) {
+    const grid = document.getElementById('servicesGrid');
+    const card = grid.querySelector('.service-card');
+    if (!card) return;
+    const scrollAmount = card.offsetWidth + 16;
+    const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+    
+    let targetScroll = grid.scrollLeft + (direction === 'left' ? -scrollAmount : scrollAmount);
+    if (isRtl) {
+      targetScroll = grid.scrollLeft - (direction === 'left' ? -scrollAmount : scrollAmount);
+    }
+    grid.scrollTo({ left: targetScroll, behavior: 'smooth' });
+  }
 
-        /* Fallback: classic form post into a hidden iframe (no CORS, works from any origin) */
-        const fallbackSubmit = () => new Promise((resolve) => {
-          let frame = document.getElementById('hiddenSubmitFrame');
-          if (!frame) {
-            frame = document.createElement('iframe');
-            frame.name = 'hiddenSubmitFrame';
-            frame.id = 'hiddenSubmitFrame';
-            frame.style.display = 'none';
-            document.body.appendChild(frame);
-          }
-          let done = false;
-          const finish = () => { if (!done) { done = true; resolve(); } };
-          frame.addEventListener('load', finish, { once: true });
-          setTimeout(finish, 6000);
-          contactForm.setAttribute('target', 'hiddenSubmitFrame');
-          HTMLFormElement.prototype.submit.call(contactForm);
-        });
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideoPlayer');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const workCards = document.querySelectorAll('.work-card');
 
-        try {
-          let ok = false;
-          try {
-            const response = await fetch('https://formsubmit.co/ajax/bgusama65@gmail.com', {
-              method: 'POST',
-              headers: { 'Accept': 'application/json' },
-              body: new FormData(contactForm)
-            });
-            const result = await response.json();
-            console.log('FormSubmit response:', result);
-            ok = response.ok && (result.success === 'true' || result.success === true);
-            if (!ok) {
-              // Server answered but refused (e.g. email not activated yet)
-              formErrorMsg.textContent = (result && result.message) ? result.message : translations[currentLang].formError;
-              formErrorMsg.classList.add('show');
-              return;
-            }
-          } catch (networkErr) {
-            // fetch blocked (file://, CORS, offline...) -> use iframe fallback
-            console.warn('AJAX failed, using fallback submit:', networkErr);
-            await fallbackSubmit();
-            ok = true;
-          }
+    workCards.forEach(card => {
+      const video = card.querySelector('video');
 
-          if (ok) {
-            contactForm.removeAttribute('target');
-            contactForm.reset();
-            successModal.classList.add('active');
-          }
-        } catch (err) {
-          console.error(err);
-          formErrorMsg.textContent = translations[currentLang].formError;
-          formErrorMsg.classList.add('show');
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = translations[currentLang].submitBtn;
+      card.addEventListener('mouseenter', () => {
+        if (video && window.innerWidth >= 1024) {
+          video.play().catch(() => {});
         }
       });
 
-      closeModalBtn.addEventListener('click', () => {
+      card.addEventListener('mouseleave', () => {
+        if (video && window.innerWidth >= 1024) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+
+      card.addEventListener('click', () => {
+        if (video) {
+          modalVideo.src = video.getAttribute('src');
+          modal.classList.add('active');
+          modalVideo.play().catch(() => {});
+        }
+      });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formErrorMsg = document.getElementById('formErrorMsg');
+    const successModal = document.getElementById('successModal');
+    const successCloseBtn = document.getElementById('successCloseBtn');
+
+    function closeSuccessModal() { successModal.classList.remove('active'); }
+    successCloseBtn.addEventListener('click', closeSuccessModal);
+    successModal.addEventListener('click', (e) => { if (e.target === successModal) closeSuccessModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSuccessModal(); });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formErrorMsg.classList.remove('show');
+      submitBtn.disabled = true;
+      submitBtn.textContent = translations[currentLang].sendingBtn;
+
+      const fallbackSubmit = () => new Promise((resolve) => {
+        let frame = document.getElementById('hiddenSubmitFrame');
+        if (!frame) {
+          frame = document.createElement('iframe');
+          frame.name = 'hiddenSubmitFrame';
+          frame.id = 'hiddenSubmitFrame';
+          frame.style.display = 'none';
+          document.body.appendChild(frame);
+        }
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        frame.addEventListener('load', finish, { once: true });
+        setTimeout(finish, 6000);
+        contactForm.setAttribute('target', 'hiddenSubmitFrame');
+        HTMLFormElement.prototype.submit.call(contactForm);
+      });
+
+      try {
+        let ok = false;
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/bgusama65@gmail.com', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(contactForm)
+          });
+          const result = await response.json();
+          ok = response.ok && (result.success === 'true' || result.success === true);
+          if (!ok) {
+            formErrorMsg.textContent = (result && result.message) ? result.message : translations[currentLang].formError;
+            formErrorMsg.classList.add('show');
+            return;
+          }
+        } catch (networkErr) {
+          await fallbackSubmit();
+          ok = true;
+        }
+
+        if (ok) {
+          contactForm.removeAttribute('target');
+          contactForm.reset();
+          successModal.classList.add('active');
+        }
+      } catch (err) {
+        formErrorMsg.textContent = translations[currentLang].formError;
+        formErrorMsg.classList.add('show');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = translations[currentLang].submitBtn;
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+      modalVideo.pause();
+      modalVideo.currentTime = 0;
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
         modal.classList.remove('active');
         modalVideo.pause();
         modalVideo.currentTime = 0;
-      });
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('active');
-          modalVideo.pause();
-          modalVideo.currentTime = 0;
-        }
-      });
-
-      /* Standard IntersectionObserver for Scrolling Elements Animation */
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+      }
     });
-  </script>
+
+    const revealTargets = Array.from(document.querySelectorAll('.animate-on-scroll'));
+    const imageTargets = Array.from(document.querySelectorAll('.scroll-image-reveal'));
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        activeObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    const imageObserver = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('media-revealed');
+        activeObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+    if (revealTargets.length || imageTargets.length) document.documentElement.classList.add('scroll-reveal-ready');
+    revealTargets.forEach(el => observer.observe(el));
+    imageTargets.forEach(el => imageObserver.observe(el));
+  });
+</script>
+
+<script>
+  // Keep the shared backdrop in step with the page's editorial sections.
+  (() => {
+    const root = document.documentElement;
+    const anchors = [
+      ['home', [250, 249, 246]],
+      ['services', [242, 239, 244]],
+      ['work', [233, 225, 240]],
+      ['about', [233, 225, 240]],
+      ['contact', [50, 29, 69]],
+      ['footer', [27, 16, 40]]
+    ];
+    let frame = 0;
+    const mix = (from, to, amount) => from.map((value, channel) =>
+      Math.round(value + (to[channel] - value) * amount)
+    );
+    const perceivedLuminance = rgb => {
+      const linear = channel => {
+        const value = channel / 255;
+        return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+      };
+      return .2126 * linear(rgb[0]) + .7152 * linear(rgb[1]) + .0722 * linear(rgb[2]);
+    };
+    const setColor = rgb => {
+      root.style.setProperty('--scroll-bg-rgb', rgb.join(', '));
+      const luminance = perceivedLuminance(rgb);
+      const darkTextAmount = Math.max(0, Math.min(1, (luminance - .2) / .36));
+      const footerText = mix([250, 249, 246], [33, 23, 43], darkTextAmount);
+      root.style.setProperty('--footer-headline-rgb', footerText.join(', '));
+    };
+
+    function updateScrollColor() {
+      frame = 0;
+      const y = window.scrollY;
+      const sections = anchors.map(([id, color]) => {
+        const element = document.getElementById(id);
+        if (!element) return null;
+        const top = element.getBoundingClientRect().top + y;
+        return { top, color };
+      }).filter(Boolean);
+      if (!sections.length) return;
+
+      let color = sections[0].color;
+      for (let i = 1; i < sections.length; i++) {
+        const end = sections[i];
+        const start = sections[i - 1];
+        const transition = Math.min(window.innerHeight * .3, Math.max(1, (end.top - start.top) * .18));
+        const from = end.top - transition;
+        const to = end.top;
+        if (y < from) break;
+        const progress = Math.max(0, Math.min(1, (y - from) / Math.max(1, to - from)));
+        color = mix(start.color, end.color, progress);
+        if (y < to) break;
+      }
+      setColor(color);
+    }
+    const queueUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrollColor);
+    };
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate, { passive: true });
+    updateScrollColor();
+  })();
+</script>
+
+<script>
+  // Navigation state, active section, and the shared moving indicator.
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('.top-header');
+    const nav = document.getElementById('glassNavBar');
+    const hero = document.getElementById('home');
+    const links = Array.from(nav.querySelectorAll('[data-section-link]'));
+    const sections = links.map(link => document.getElementById(link.dataset.sectionLink)).filter(Boolean);
+    const mobileQuery = window.matchMedia('(max-width: 980px)');
+    let activeLink = links[0];
+    let pointerLink = null;
+    let queued = false;
+
+    function moveIndicator(link) {
+      if (!link) return;
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      nav.style.setProperty('--nav-indicator-x', `${linkRect.left - navRect.left}px`);
+      nav.style.setProperty('--nav-indicator-y', `${linkRect.top - navRect.top}px`);
+      nav.style.setProperty('--nav-indicator-width', `${linkRect.width}px`);
+      nav.style.setProperty('--nav-indicator-height', `${linkRect.height}px`);
+      nav.style.setProperty('--nav-indicator-opacity', '1');
+    }
+
+    function setActive(section) {
+      if (!section) return;
+      const next = links.find(link => link.dataset.sectionLink === section.id);
+      if (!next) return;
+      activeLink = next;
+      links.forEach(link => {
+        if (link === next) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (!pointerLink) moveIndicator(next);
+    }
+
+    function updateNav() {
+      queued = false;
+      header.classList.toggle('scrolled', hero.getBoundingClientRect().bottom <= header.offsetHeight + 24);
+      const probe = window.innerHeight * .36;
+      const pageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+      let visible = pageBottom ? document.getElementById('contact') : sections.find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= probe && rect.bottom > probe;
+      });
+      if (!visible) {
+        visible = sections.reduce((best, section) => {
+          const distance = Math.abs(section.getBoundingClientRect().top - probe);
+          return !best || distance < best.distance ? { section, distance } : best;
+        }, null)?.section;
+      }
+      setActive(visible);
+    }
+
+    function queueUpdate() {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(updateNav);
+      }
+    }
+
+    links.forEach(link => {
+      link.addEventListener('pointerenter', () => { pointerLink = link; moveIndicator(link); });
+      link.addEventListener('focus', () => moveIndicator(link));
+    });
+    nav.addEventListener('pointerleave', () => { pointerLink = null; moveIndicator(activeLink); });
+    nav.addEventListener('focusout', event => {
+      if (!nav.contains(event.relatedTarget)) moveIndicator(activeLink);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (mobileQuery.matches && nav.classList.contains('mobile-open') && !header.contains(event.target)) closeMobileNav();
+    });
+    document.addEventListener('focusin', event => {
+      if (mobileQuery.matches && nav.classList.contains('mobile-open') && !header.contains(event.target)) closeMobileNav();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('mobile-open')) {
+        event.preventDefault();
+        closeMobileNav(true);
+      }
+    });
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate, { passive: true });
+    mobileQuery.addEventListener?.('change', event => { if (!event.matches) closeMobileNav(); });
+    queueUpdate();
+  });
+</script>
 </body>
 </html>
