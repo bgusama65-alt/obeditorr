@@ -1517,13 +1517,6 @@
       0%   { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(50%, 0, 0); }
     }
-
-    /* Pause smoothly only when hovered or keyboard-focused inside gallery */
-    .hero-gallery-frame:hover .hero-gallery,
-    .hero-gallery-frame:focus-within .hero-gallery {
-      animation-play-state: paused;
-    }
-
     /* Identical duplicated tracks for seamless 50% loop */
     .hero-gallery-track {
       display: flex;
@@ -2445,10 +2438,10 @@
     <div class="hero-glow-orb"></div>
 
     <main class="hero-body">
-      <p class="hero-eyebrow" data-key="heroEyebrow">INDEPENDENT VIDEO EDITOR <span>·</span> MOTION DESIGNER</p>
+      <p class="hero-eyebrow" data-key="heroEyebrow">INDEPENDENT VIDEO EDITOR <span>
       <h1 class="hero-title">
-        <span class="hero-title-bold" data-key="heroTitle1">Visual Stories.</span>
-        <span class="hero-title-purple" data-key="heroTitle2">Crafted to Inspire.</span>
+        <span class="hero-title-bold" data-key="heroTitle1">Visual Stories</span>
+        <span class="hero-title-purple" data-key="heroTitle2">Crafted to Inspire</span>
       </h1>
       <p class="hero-description" data-key="heroDesc">
         I transform raw footage into cinematic experiences through creative editing, motion graphics, and visual storytelling.
@@ -2463,31 +2456,31 @@
       <div class="hero-gallery" id="heroGallery">
         <div class="hero-gallery-track">
           <a class="hero-gallery-card gallery-card-1" href="#work" aria-label="Cinematic filmmaking — view selected work">
-            <img src="assets/hero-gallery/cinema.jpg" alt="Cinematic film set with a camera and glowing screen" fetchpriority="high">
+            <img src="cinema.jpg" alt="Cinematic film set with a camera and glowing screen" fetchpriority="high">
             <span class="gallery-caption"><b>After the Cut</b><small>CINEMATIC</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-2" href="#work" aria-label="Fashion film — view selected work">
-            <img src="assets/hero-gallery/fashion.jpg" alt="Fashion editorial in dramatic city light" fetchpriority="high">
+            <img src="fashion.jpg" alt="Fashion editorial in dramatic city light" fetchpriority="high">
             <span class="gallery-caption"><b>Form & Motion</b><small>FASHION</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-3" href="#work" aria-label="Travel filmmaking — view selected work">
-            <img src="assets/hero-gallery/coast.jpg" alt="Desert highway winding between red rock mountains" fetchpriority="high">
+            <img src="coast.jpg" alt="Desert highway winding between red rock mountains" fetchpriority="high">
             <span class="gallery-caption"><b>The Long Way</b><small>TRAVEL</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-4" href="#work" aria-label="Commercial film — view selected work">
-            <img src="assets/hero-gallery/ocean.jpg" alt="Ocean waves catching the light" loading="eager">
+            <img src="ocean.jpg" alt="Ocean waves catching the light" loading="eager">
             <span class="gallery-caption"><b>Undertow</b><small>COMMERCIAL</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-5" href="#work" aria-label="Creative storytelling — view selected work">
-            <img src="assets/hero-gallery/city.jpg" alt="London’s Tower Bridge and skyline" loading="eager">
+            <img src="city.jpg" alt="London’s Tower Bridge and skyline" loading="eager">
             <span class="gallery-caption"><b>City in Motion</b><small>STORY</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-6" href="#work" aria-label="Suspense film — view selected work">
-            <img src="assets/hero-gallery/night.jpg" alt="Neon-lit city street after dark" loading="eager">
+            <img src="night.jpg" alt="Neon-lit city street after dark" loading="eager">
             <span class="gallery-caption"><b>Night Signal</b><small>SUSPENSE</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-7" href="#work" aria-label="Motion design — view selected work">
-            <img src="assets/hero-gallery/motion.jpg" alt="A viewer immersed in a colorful virtual reality scene" loading="eager">
+            <img src="motion.jpg" alt="A viewer immersed in a colorful virtual reality scene" loading="eager">
             <span class="gallery-caption"><b>Future Memory</b><small>MOTION DESIGN</small></span>
           </a>
         </div>
@@ -2495,31 +2488,31 @@
         <!-- Duplicated track for seamless infinite marquee loop -->
         <div class="hero-gallery-track" aria-hidden="true">
           <a class="hero-gallery-card gallery-card-1" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/cinema.jpg" alt="">
+            <img src="cinema.jpg" alt="">
             <span class="gallery-caption"><b>After the Cut</b><small>CINEMATIC</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-2" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/fashion.jpg" alt="">
+            <img src="fashion.jpg" alt="">
             <span class="gallery-caption"><b>Form & Motion</b><small>FASHION</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-3" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/coast.jpg" alt="">
+            <img src="coast.jpg" alt="">
             <span class="gallery-caption"><b>The Long Way</b><small>TRAVEL</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-4" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/ocean.jpg" alt="">
+            <img src="ocean.jpg" alt="">
             <span class="gallery-caption"><b>Undertow</b><small>COMMERCIAL</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-5" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/city.jpg" alt="">
+            <img src="city.jpg" alt="">
             <span class="gallery-caption"><b>City in Motion</b><small>STORY</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-6" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/night.jpg" alt="">
+            <img src="night.jpg" alt="">
             <span class="gallery-caption"><b>Night Signal</b><small>SUSPENSE</small></span>
           </a>
           <a class="hero-gallery-card gallery-card-7" href="#work" tabindex="-1">
-            <img src="assets/hero-gallery/motion.jpg" alt="">
+            <img src="motion.jpg" alt="">
             <span class="gallery-caption"><b>Future Memory</b><small>MOTION DESIGN</small></span>
           </a>
         </div>
